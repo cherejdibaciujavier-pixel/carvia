@@ -18,6 +18,8 @@ import {
 } from '@/lib/catalog';
 import { inferBodyStyle } from '@/lib/bodyStyle';
 import { VehiclePhotoPicker, type PhotoSelection } from '@/components/garage/VehiclePhotoPicker';
+import { currencyAffix, formatNumber } from '@/i18n/format';
+import { useI18n } from '@/i18n';
 import { supabase } from '@/lib/supabase';
 import { useAuth, useGarage } from '@/lib/store';
 import { uploadVehiclePhoto } from '@/lib/vehiclePhoto';
@@ -34,6 +36,8 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
   const { addVehicle, setVehiclePhoto, mode } = useGarage();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useI18n();
+  const affix = currencyAffix();
 
   const [make, setMake] = useState('');
   const [model, setModel] = useState('');
@@ -438,7 +442,7 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
 
         <div className="grid gap-3 sm:grid-cols-3">
           <div>
-            <Label htmlFor="mileage">Current mileage (km)</Label>
+            <Label htmlFor="mileage">{t.purchase.currentMileage}</Label>
             <Input
               id="mileage"
               type="number"
@@ -449,26 +453,51 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
             />
           </div>
           <div>
-            <Label htmlFor="price">Purchase price (€, optional)</Label>
-            <Input
-              id="price"
-              type="number"
-              inputMode="numeric"
-              placeholder="34900"
-              value={purchasePrice}
-              onChange={(event) => setPurchasePrice(event.target.value)}
-            />
+            <Label htmlFor="price">{t.purchase.price}</Label>
+            <div className="relative">
+              {affix.before ? (
+                <span
+                  translate="no"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-[#68707E]"
+                >
+                  {affix.symbol}
+                </span>
+              ) : null}
+              <Input
+                id="price"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                placeholder={formatNumber(14500)}
+                className={affix.before ? 'pl-9' : 'pr-9'}
+                value={purchasePrice}
+                onChange={(event) => setPurchasePrice(event.target.value)}
+              />
+              {affix.before ? null : (
+                <span
+                  translate="no"
+                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[15px] text-[#68707E]"
+                >
+                  {affix.symbol}
+                </span>
+              )}
+            </div>
+            <p className="mt-1.5 text-[10.5px] leading-snug text-[#68707E]">{t.purchase.hint}</p>
           </div>
           <div>
-            <Label htmlFor="purchase-mileage">Mileage at purchase</Label>
+            <Label htmlFor="purchase-mileage">{t.purchase.mileage}</Label>
             <Input
               id="purchase-mileage"
               type="number"
               inputMode="numeric"
-              placeholder="Defaults to current"
+              min="0"
+              placeholder={mileage.trim() === '' ? formatNumber(98000) : formatNumber(Number(mileage))}
               value={purchaseMileage}
               onChange={(event) => setPurchaseMileage(event.target.value)}
             />
+            <p className="mt-1.5 text-[10.5px] leading-snug text-[#68707E]">
+              {t.purchase.mileageHint}
+            </p>
           </div>
         </div>
 

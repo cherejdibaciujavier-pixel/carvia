@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input, Label } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
+import { currencyAffix, formatNumber } from '@/i18n/format';
+import { useI18n } from '@/i18n';
 import { inferBodyStyle } from '@/lib/bodyStyle';
 import { writeFraming } from '@/lib/photoFraming';
 import { supabase } from '@/lib/supabase';
@@ -34,12 +36,16 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
   const { addVehicle, setVehiclePhoto } = useGarage();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useI18n();
+  const affix = currencyAffix();
 
   const [step, setStep] = useState<Step>(1);
   const [make, setMake] = useState('');
   const [model, setModel] = useState('');
   const [year, setYear] = useState('');
   const [mileage, setMileage] = useState('');
+  const [purchasePrice, setPurchasePrice] = useState('');
+  const [purchaseMileage, setPurchaseMileage] = useState('');
   const [photo, setPhoto] = useState<StagedPhoto | null>(null);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -62,6 +68,8 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
     setModel('');
     setYear('');
     setMileage('');
+    setPurchasePrice('');
+    setPurchaseMileage('');
     setPhoto(null);
     setPhotoBusy(false);
     setSubmitting(false);
@@ -172,6 +180,20 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
       setError('Enter a realistic current odometer reading.');
       return false;
     }
+    const priceValue = purchasePrice.trim() === '' ? 0 : Number(purchasePrice);
+    if (!Number.isFinite(priceValue) || priceValue < 0 || priceValue > 5_000_000) {
+      setError('Enter a purchase price, or leave it empty.');
+      return false;
+    }
+    const purchaseKm = purchaseMileage.trim() === '' ? mileageValue : Number(purchaseMileage);
+    if (!Number.isFinite(purchaseKm) || purchaseKm < 0) {
+      setError('Enter the odometer reading at purchase, or leave it empty.');
+      return false;
+    }
+    if (purchaseKm > mileageValue) {
+      setError('The odometer at purchase cannot exceed the current odometer.');
+      return false;
+    }
     return true;
   };
 
@@ -193,6 +215,10 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
     const modelValue = model.trim();
     const yearValue = Number(year);
     const mileageValue = Math.round(Number(mileage));
+    const priceValue = purchasePrice.trim() === '' ? 0 : Math.round(Number(purchasePrice));
+    // Blank means the car joined the garage at today's odometer: 0 km driven since.
+    const purchaseKm =
+      purchaseMileage.trim() === '' ? mileageValue : Math.round(Number(purchaseMileage));
 
     setSubmitting(true);
     try {
@@ -204,11 +230,10 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
         engine: 'Engine not specified',
         body_style: inferBodyStyle(`${makeValue} ${modelValue}`),
         current_mileage: mileageValue,
-        // Nothing is invented here: the car starts from the odometer the owner
-        // typed and no purchase price, so the Overview asks for one instead of
-        // showing a modelled value built on a guess.
-        purchase_price: 0,
-        purchase_mileage: mileageValue,
+        // Only what the owner typed. A blank price stays 0 so the Overview asks
+        // for one instead of showing a value built on a guess.
+        purchase_price: priceValue,
+        purchase_mileage: purchaseKm,
         depreciation_rate_per_km: 0.12,
         paint_color: '#0C0D10',
         paint_finish: 'Gloss Metallic',
@@ -375,8 +400,63 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
               />
             </div>
           </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <Label htmlFor="onboarding-price">{t.purchase.price}</Label>
+              <div className="relative">
+                {affix.before ? (
+                  <span
+                    translate="no"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-[#68707E]"
+                  >
+                    {affix.symbol}
+                  </span>
+                ) : null}
+                <Input
+                  id="onboarding-price"
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  placeholder={formatNumber(14500)}
+                  className={affix.before ? 'pl-9' : 'pr-9'}
+                  value={purchasePrice}
+                  onChange={(event) => {
+                    setPurchasePrice(event.target.value);
+                    setError(null);
+                  }}
+                />
+                {affix.before ? null : (
+                  <span
+                    translate="no"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[15px] text-[#68707E]"
+                  >
+                    {affix.symbol}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1.5 text-[10.5px] leading-snug text-[#68707E]">{t.purchase.hint}</p>
+            </div>
+            <div>
+              <Label htmlFor="onboarding-purchase-mileage">{t.purchase.mileage}</Label>
+              <Input
+                id="onboarding-purchase-mileage"
+                type="number"
+                inputMode="numeric"
+                min="0"
+                placeholder={mileage.trim() === '' ? formatNumber(98000) : formatNumber(Number(mileage))}
+                value={purchaseMileage}
+                onChange={(event) => {
+                  setPurchaseMileage(event.target.value);
+                  setError(null);
+                }}
+              />
+              <p className="mt-1.5 text-[10.5px] leading-snug text-[#68707E]">
+                {t.purchase.mileageHint}
+              </p>
+            </div>
+          </div>
           <p className="text-[11.5px] leading-relaxed text-[#68707E]">
-            You can refine purchase price, engine and paint later in Garage settings.
+            You can refine engine and paint later in Garage settings.
           </p>
         </div>
       ) : null}

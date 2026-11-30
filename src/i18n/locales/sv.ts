@@ -51,5 +51,13 @@ export const sv: Dict = {
     search: 'Sök språk',
     noResults: 'Inget språk matchar',
   },
+  purchase: {
+    price: "Inköpspris",
+    hint: "Används för att uppskatta aktuellt marknadsvärde och värdeminskning.",
+    mileage: "Mätarställning vid köp",
+    mileageHint: "Lämna tomt om du köpte bilen med nuvarande mätarställning.",
+    currentMileage: "Aktuell mätarställning (km)",
+    addPrice: "Lägg till inköpspris",
+  },
   vehicles: { one: 'fordon', other: 'fordon' },
 };

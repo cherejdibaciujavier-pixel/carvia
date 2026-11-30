@@ -51,5 +51,13 @@ export const ja: Dict = {
     search: '言語を検索',
     noResults: '一致する言語がありません',
   },
+  purchase: {
+    price: "購入価格",
+    hint: "現在の市場価値と減価を推定するために使用します。",
+    mileage: "購入時の走行距離",
+    mileageHint: "現在の走行距離で購入した場合は空欄のままで構いません。",
+    currentMileage: "現在の走行距離（km）",
+    addPrice: "購入価格を追加",
+  },
   vehicles: { other: '台' },
 };

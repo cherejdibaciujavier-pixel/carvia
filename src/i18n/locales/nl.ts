@@ -52,5 +52,13 @@ export const nl: Dict = {
     search: 'Zoek talen',
     noResults: 'Geen taal gevonden',
   },
+  purchase: {
+    price: "Aankoopprijs",
+    hint: "Gebruikt om de huidige marktwaarde en waardevermindering te schatten.",
+    mileage: "Kilometerstand bij aankoop",
+    mileageHint: "Leeg laten als je hem met de huidige kilometerstand kocht.",
+    currentMileage: "Huidige kilometerstand (km)",
+    addPrice: "Aankoopprijs toevoegen",
+  },
   vehicles: { one: 'voertuig', other: 'voertuigen' },
 };

@@ -52,5 +52,13 @@ export const cs: Dict = {
     search: 'Hledat jazyky',
     noResults: 'Žádný jazyk neodpovídá',
   },
+  purchase: {
+    price: "Kupní cena",
+    hint: "Slouží k odhadu aktuální tržní hodnoty a znehodnocení.",
+    mileage: "Stav tachometru při koupi",
+    mileageHint: "Nech prázdné, pokud jsi auto koupil s aktuálním stavem.",
+    currentMileage: "Aktuální stav tachometru (km)",
+    addPrice: "Přidat kupní cenu",
+  },
   vehicles: { one: 'vozidlo', few: 'vozidla', many: 'vozidel', other: 'vozidla' },
 };

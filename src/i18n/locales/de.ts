@@ -52,5 +52,13 @@ export const de: Dict = {
     search: 'Sprachen durchsuchen',
     noResults: 'Keine Sprache gefunden',
   },
+  purchase: {
+    price: "Kaufpreis",
+    hint: "Dient zur Schätzung von aktuellem Marktwert und Wertverlust.",
+    mileage: "Kilometerstand beim Kauf",
+    mileageHint: "Leer lassen, wenn du das Auto mit dem aktuellen Kilometerstand gekauft hast.",
+    currentMileage: "Aktueller Kilometerstand (km)",
+    addPrice: "Kaufpreis hinzufügen",
+  },
   vehicles: { one: 'Fahrzeug', other: 'Fahrzeuge' },
 };

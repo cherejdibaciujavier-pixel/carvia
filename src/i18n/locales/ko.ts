@@ -51,5 +51,13 @@ export const ko: Dict = {
     search: '언어 검색',
     noResults: '일치하는 언어가 없습니다',
   },
+  purchase: {
+    price: "구매 가격",
+    hint: "현재 시장 가치와 감가상각을 추정하는 데 사용됩니다.",
+    mileage: "구매 시 주행거리",
+    mileageHint: "현재 주행거리로 구매했다면 비워 두세요.",
+    currentMileage: "현재 주행거리(km)",
+    addPrice: "구매 가격 추가",
+  },
   vehicles: { other: '대' },
 };

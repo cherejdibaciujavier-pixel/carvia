@@ -52,5 +52,13 @@ export const tr: Dict = {
     search: 'Dil ara',
     noResults: 'Eşleşen dil yok',
   },
+  purchase: {
+    price: "Satın alma fiyatı",
+    hint: "Güncel piyasa değerini ve değer kaybını tahmin etmek için kullanılır.",
+    mileage: "Satın alma kilometresi",
+    mileageHint: "Aracı güncel kilometreyle aldıysan boş bırak.",
+    currentMileage: "Güncel kilometre (km)",
+    addPrice: "Satın alma fiyatı ekle",
+  },
   vehicles: { one: 'araç', other: 'araç' },
 };

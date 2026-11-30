@@ -51,5 +51,13 @@ export const en: Dict = {
     search: 'Search languages',
     noResults: 'No languages match',
   },
+  purchase: {
+    price: "Purchase price",
+    hint: "Used to estimate current market value and depreciation.",
+    mileage: "Odometer at purchase",
+    mileageHint: "Defaults to the current odometer, so nothing is driven since purchase.",
+    currentMileage: "Current mileage (km)",
+    addPrice: "Add purchase price",
+  },
   vehicles: { one: 'vehicle', other: 'vehicles' },
 };

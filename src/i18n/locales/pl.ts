@@ -52,5 +52,13 @@ export const pl: Dict = {
     search: 'Szukaj języków',
     noResults: 'Brak pasującego języka',
   },
+  purchase: {
+    price: "Cena zakupu",
+    hint: "Służy do szacowania aktualnej wartości rynkowej i amortyzacji.",
+    mileage: "Przebieg przy zakupie",
+    mileageHint: "Zostaw puste, jeśli kupiłeś auto przy obecnym przebiegu.",
+    currentMileage: "Aktualny przebieg (km)",
+    addPrice: "Dodaj cenę zakupu",
+  },
   vehicles: { one: 'pojazd', few: 'pojazdy', many: 'pojazdów', other: 'pojazdu' },
 };

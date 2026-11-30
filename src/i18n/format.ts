@@ -21,6 +21,23 @@ export function formatNumber(value: number, digits = 0) {
   }).format(safe(value));
 }
 
+/**
+ * Where the locale puts the currency symbol, so an input can show "€ |" or "| €".
+ * A single sample number is enough: placement does not change with the value.
+ */
+export function currencyAffix() {
+  const parts = new Intl.NumberFormat(activeLocale, {
+    style: 'currency',
+    currency: 'EUR',
+    currencyDisplay: 'narrowSymbol',
+    maximumFractionDigits: 0,
+  }).formatToParts(14500);
+  const symbol = parts.find((part) => part.type === 'currency')?.value ?? '€';
+  const symbolIndex = parts.findIndex((part) => part.type === 'currency');
+  const integerIndex = parts.findIndex((part) => part.type === 'integer');
+  return { symbol, before: symbolIndex >= 0 && integerIndex >= 0 && symbolIndex < integerIndex };
+}
+
 export function formatCurrency(value: number) {
   return new Intl.NumberFormat(activeLocale, {
     style: 'currency',

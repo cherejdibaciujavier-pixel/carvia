@@ -77,6 +77,14 @@ export interface Dict {
     search: string;
     noResults: string;
   };
+  purchase: {
+    price: string;
+    hint: string;
+    mileage: string;
+    mileageHint: string;
+    currentMileage: string;
+    addPrice: string;
+  };
   vehicles: Partial<Record<PluralCategory, string>>;
 }
 

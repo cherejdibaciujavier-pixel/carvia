@@ -52,5 +52,13 @@ export const hu: Dict = {
     search: 'Nyelvek keresése',
     noResults: 'Nincs találat',
   },
+  purchase: {
+    price: "Vételár",
+    hint: "Az aktuális piaci érték és az értékcsökkenés becsléséhez.",
+    mileage: "Kilométeróra állása vásárláskor",
+    mileageHint: "Hagyd üresen, ha a jelenlegi kilométerállással vásároltad.",
+    currentMileage: "Jelenlegi kilométeróra állás (km)",
+    addPrice: "Vételár hozzáadása",
+  },
   vehicles: { one: 'jármű', other: 'jármű' },
 };

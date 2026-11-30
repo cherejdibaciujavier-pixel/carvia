@@ -359,7 +359,7 @@ export function OverviewTab({
               suffix: null,
               note: hasPrice
                 ? `${formatEuro(depreciatedAmount(vehicle))} depreciation`
-                : 'Set your purchase price',
+                : t.purchase.addPrice,
               format: (n: number) => formatEuro(n),
             },
             {
@@ -537,10 +537,9 @@ export function OverviewTab({
               <AreaChart data={visibleSeries} height={168} formatValue={formatEuro} />
             ) : (
               <div className="rounded-2xl border border-dashed border-white/12 bg-black/20 px-5 py-6">
-                <p className="text-[12.5px] font-medium text-porcelain">No purchase price set</p>
+                <p className="text-[12.5px] font-medium text-porcelain">{t.purchase.price}</p>
                 <p className="mt-1.5 text-[12px] leading-[1.6] text-[#68707E]">
-                  Value, depreciation and monthly cost stay blank until you tell Infricar what you
-                  paid for this car.
+                  {t.purchase.hint}
                 </p>
                 <Button
                   size="sm"
@@ -548,7 +547,7 @@ export function OverviewTab({
                   className="mt-4"
                   onClick={onSetPurchasePrice}
                 >
-                  Set purchase price
+                  {t.purchase.addPrice}
                 </Button>
               </div>
             )}

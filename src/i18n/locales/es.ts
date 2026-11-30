@@ -52,5 +52,13 @@ export const es: Dict = {
     search: 'Buscar idiomas',
     noResults: 'Ningún idioma coincide',
   },
+  purchase: {
+    price: "Precio de compra",
+    hint: "Se usa para estimar el valor de mercado y la depreciación.",
+    mileage: "Kilometraje en la compra",
+    mileageHint: "Déjalo vacío si lo compraste con el kilometraje actual.",
+    currentMileage: "Kilometraje actual (km)",
+    addPrice: "Añadir precio de compra",
+  },
   vehicles: { one: 'vehículo', other: 'vehículos' },
 };

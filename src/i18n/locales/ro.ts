@@ -52,5 +52,13 @@ export const ro: Dict = {
     search: 'Caută limbi',
     noResults: 'Nicio limbă găsită',
   },
+  purchase: {
+    price: "Preț de achiziție",
+    hint: "Folosit pentru estimarea valorii de piață și a deprecierii.",
+    mileage: "Kilometraj la achiziție",
+    mileageHint: "Completează doar dacă ai cumpărat mașina la un kilometraj mai mic.",
+    currentMileage: "Kilometraj actual (km)",
+    addPrice: "Adaugă prețul de achiziție",
+  },
   vehicles: { one: 'vehicul', other: 'vehicule' },
 };

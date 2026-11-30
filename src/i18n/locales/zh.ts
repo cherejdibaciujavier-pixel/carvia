@@ -51,5 +51,13 @@ export const zh: Dict = {
     search: '搜索语言',
     noResults: '没有匹配的语言',
   },
+  purchase: {
+    price: "购买价格",
+    hint: "用于估算当前市值和折旧。",
+    mileage: "购买时里程",
+    mileageHint: "若按当前里程购入可留空。",
+    currentMileage: "当前里程（公里）",
+    addPrice: "添加购买价格",
+  },
   vehicles: { other: '辆车' },
 };
