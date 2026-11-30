@@ -24,6 +24,7 @@ import { VehiclePhotoStage } from '@/components/garage/VehiclePhotoStage';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { downloadVehicleHistoryCsv } from '@/lib/exportCsv';
 import { monthlyDirectSpend } from '@/lib/spend';
+import { useI18n } from '@/i18n';
 import { useGarage } from '@/lib/store';
 import { averageConsumption } from '@/lib/fuel';
 import {
@@ -76,6 +77,7 @@ const stateLabel: Record<ServiceState, string> = {
 };
 
 function StatusRow({ status }: { status: ServiceStatus }) {
+  const { serviceLabel } = useI18n();
   const tone =
     status.state === 'overdue' ? 'crimson' : status.state === 'due-soon' ? 'amber' : 'emerald';
   return (
@@ -91,7 +93,9 @@ function StatusRow({ status }: { status: ServiceStatus }) {
         )}
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[12.5px] font-medium text-porcelain">{status.rule.type}</p>
+        <p className="truncate text-[12.5px] font-medium text-porcelain">
+          {serviceLabel(status.rule.type)}
+        </p>
         <p className="text-[11.5px] text-[#68707E]">{dueLabel(status)}</p>
       </div>
       <div className="w-16 shrink-0">
@@ -111,6 +115,7 @@ export function OverviewTab({
   onSetPurchasePrice,
 }: OverviewTabProps) {
   const { activeVehicle, maintenanceFor, fuelFor, tripsFor, entitlements } = useGarage();
+  const { t } = useI18n();
   const { openUpgrade } = useUpgrade();
   const { toast } = useToast();
   const [passportOpen, setPassportOpen] = useState(false);
@@ -198,7 +203,10 @@ export function OverviewTab({
               <span className="text-white/20">·</span>
               <span>{vehicle.body_style}</span>
             </p>
-            <h1 className="mt-3 font-display text-[32px] font-medium leading-[1.04] tracking-[-0.03em] text-porcelain sm:text-[44px]">
+            <h1
+              translate="no"
+              className="mt-3 font-display text-[32px] font-medium leading-[1.04] tracking-[-0.03em] text-porcelain sm:text-[44px]"
+            >
               {vehicle.make}
               <br />
               <span className="metal-text">{vehicle.model}</span>
@@ -216,7 +224,7 @@ export function OverviewTab({
                 className="h-9 px-3 text-[12px] sm:h-10 sm:px-4 sm:text-[13px]"
               >
                 <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                Log fuel
+                {t.actions.logFuel}
               </Button>
               <Button
                 size="sm"
@@ -225,7 +233,7 @@ export function OverviewTab({
                 className="h-9 px-3 text-[12px] sm:h-10 sm:px-4 sm:text-[13px]"
               >
                 <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                Log service
+                {t.actions.logService}
               </Button>
 
               <div className="relative" ref={moreRef}>
@@ -377,7 +385,11 @@ export function OverviewTab({
                 ) : (
                   <>
                     <AnimatedNumber value={stat.value} format={stat.format} />
-                    {stat.suffix ? <span className="num-unit ml-1.5">{stat.suffix}</span> : null}
+                    {stat.suffix ? (
+                      <span className="num-unit ml-1.5" translate="no">
+                        {stat.suffix}
+                      </span>
+                    ) : null}
                   </>
                 )}
               </p>
@@ -527,7 +539,7 @@ export function OverviewTab({
               <div className="rounded-2xl border border-dashed border-white/12 bg-black/20 px-5 py-6">
                 <p className="text-[12.5px] font-medium text-porcelain">No purchase price set</p>
                 <p className="mt-1.5 text-[12px] leading-[1.6] text-[#68707E]">
-                  Value, depreciation and monthly cost stay blank until you tell CarVia what you
+                  Value, depreciation and monthly cost stay blank until you tell Infricar what you
                   paid for this car.
                 </p>
                 <Button

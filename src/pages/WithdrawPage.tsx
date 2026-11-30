@@ -84,7 +84,7 @@ export function WithdrawPage() {
     <LegalShell
       title="Withdraw from contract"
       icon={<Undo2 className="h-4 w-4 text-telemetry-cyan" />}
-      intro="Use this form to withdraw from a CarVia subscription contract. It takes two steps, needs no account and no reason, and creates a timestamped confirmation you can download. The flow follows the withdrawal function model introduced by Directive (EU) 2023/2673."
+      intro="Use this form to withdraw from a Infricar subscription contract. It takes two steps, needs no account and no reason, and creates a timestamped confirmation you can download. The flow follows the withdrawal function model introduced by Directive (EU) 2023/2673."
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.08em]">
         <span className={step === 'form' ? 'text-porcelain' : 'text-slate-500'}>1. Declaration</span>
@@ -213,7 +213,7 @@ export function WithdrawPage() {
           </dl>
 
           <p className="mt-4 rounded-xl border border-white/[0.06] bg-black/25 px-4 py-3 text-[11.5px] leading-relaxed text-slate-400">
-            I withdraw from the CarVia subscription contract identified above, in accordance with
+            I withdraw from the Infricar subscription contract identified above, in accordance with
             Article 9 of Directive 2011/83/EU and Article 54 of Spanish Royal Legislative Decree
             1/2007.
           </p>
@@ -273,7 +273,7 @@ export function WithdrawPage() {
               </p>
             ) : (
               <p className="mt-4 text-[11.5px] leading-relaxed text-slate-500">
-                Your declaration is stored in the CarVia withdrawal register with the timestamp
+                Your declaration is stored in the Infricar withdrawal register with the timestamp
                 above.
               </p>
             )}
@@ -306,7 +306,7 @@ export function WithdrawPage() {
               className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] text-silver transition-colors hover:text-porcelain"
             >
               <ArrowLeft className="h-3 w-3" />
-              Back to CarVia
+              Back to Infricar
             </Link>
           </div>
         </div>

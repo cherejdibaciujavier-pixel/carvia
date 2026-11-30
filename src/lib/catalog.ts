@@ -24,7 +24,7 @@ export const BODY_STYLES: { id: BodyStyle; label: string }[] = [
 
 const part = (p: Omit<TuningPart, 'affiliate_url'>): TuningPart => ({
   ...p,
-  affiliate_url: `https://parts.carvia.app/affiliate/${p.id}?utm_source=carvia&utm_medium=studio`,
+  affiliate_url: `https://parts.infricar.app/affiliate/${p.id}?utm_source=carvia&utm_medium=studio`,
 });
 
 /**

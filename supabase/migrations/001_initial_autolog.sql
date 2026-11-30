@@ -1,5 +1,5 @@
 -- ===========================================================================
--- CarVia · 001_initial_autolog.sql
+-- Infricar · 001_initial_autolog.sql
 -- Idempotent schema, reference seed data and Row Level Security.
 -- Run with: supabase db push   (or paste into the SQL editor)
 -- ===========================================================================
@@ -412,31 +412,31 @@ insert into public.tuning_parts
   (name, category, compatible_make, compatible_model, compatible_year_start,
    compatible_year_end, price, supplier_name, affiliate_url, mesh_3d_identifier)
 values
-  ('OZ Racing Ultraleggera 19"', 'wheels', 'Audi', 'A3 Sedan', 2013, 2026, 1480, 'OZ Racing', 'https://parts.carvia.app/affiliate/part-oz-ultraleggera-a3?utm_source=carvia&utm_medium=studio', 'wheel-forged-5spoke'),
-  ('Audi Sport Cast 19"', 'wheels', 'Audi', 'A3 Sedan', 2021, 2026, 1150, 'Audi Genuine Accessories', 'https://parts.carvia.app/affiliate/part-audi-sport-cast-a3?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
-  ('BBS CH-R 19"', 'wheels', 'Volkswagen', 'Golf', 2020, 2026, 1690, 'BBS', 'https://parts.carvia.app/affiliate/part-bbs-chr-golf?utm_source=carvia&utm_medium=studio', 'wheel-forged-5spoke'),
-  ('HRE FF11 20"', 'wheels', 'BMW', '320d', 2019, 2026, 2350, 'HRE Performance Wheels', 'https://parts.carvia.app/affiliate/part-hre-ff11-bmw?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
-  ('Vossen HF-5 21"', 'wheels', 'CUPRA', 'Formentor', 2021, 2026, 2790, 'Vossen Wheels', 'https://parts.carvia.app/affiliate/part-vossen-hf5-formentor?utm_source=carvia&utm_medium=studio', 'wheel-aero-disc'),
-  ('SEAT FR Performance 18"', 'wheels', 'SEAT', 'Leon', 2020, 2026, 980, 'SEAT Sport', 'https://parts.carvia.app/affiliate/part-seat-fr-leon?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
-  ('AMG Multi-Spoke 19"', 'wheels', 'Mercedes-Benz', 'All', 2019, 2026, 1890, 'Mercedes-AMG', 'https://parts.carvia.app/affiliate/part-amg-mercedes?utm_source=carvia&utm_medium=studio', 'wheel-forged-5spoke'),
-  ('Volkswagen Estoril 19"', 'wheels', 'Volkswagen', 'All', 2019, 2026, 1320, 'Volkswagen R', 'https://parts.carvia.app/affiliate/part-vw-estoril?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
-  ('Carbon Ducktail Spoiler', 'spoiler', 'Audi', 'A3 Sedan', 2021, 2026, 420, 'Maxton Design', 'https://parts.carvia.app/affiliate/part-duckspoiler-a3?utm_source=carvia&utm_medium=studio', 'spoiler-ducktail'),
-  ('M Performance Rear Lip', 'spoiler', 'BMW', '320d', 2019, 2026, 560, 'BMW M Performance', 'https://parts.carvia.app/affiliate/part-mperf-bmw?utm_source=carvia&utm_medium=studio', 'spoiler-ducktail'),
-  ('Swan-Neck Rear Wing', 'spoiler', 'CUPRA', 'Formentor', 2021, 2026, 890, 'Prior Design', 'https://parts.carvia.app/affiliate/part-swanneck-formentor?utm_source=carvia&utm_medium=studio', 'spoiler-swan-neck'),
-  ('Clubsport Roof Spoiler', 'spoiler', 'Volkswagen', 'Golf', 2020, 2026, 390, 'Volkswagen R', 'https://parts.carvia.app/affiliate/part-golf-clubsport-spoiler?utm_source=carvia&utm_medium=studio', 'spoiler-roof'),
-  ('FR Roof Spoiler Extension', 'spoiler', 'SEAT', 'Leon', 2020, 2026, 310, 'SEAT Sport', 'https://parts.carvia.app/affiliate/part-leon-roof-spoiler?utm_source=carvia&utm_medium=studio', 'spoiler-roof'),
-  ('Akrapovič Evolution Line', 'exhaust', 'Audi', 'A3 Sedan', 2013, 2026, 2190, 'Akrapovič', 'https://parts.carvia.app/affiliate/part-akrapovic-a3?utm_source=carvia&utm_medium=studio', 'exhaust-quad-titanium'),
-  ('Milltek Cat-Back System', 'exhaust', 'Volkswagen', 'Golf', 2020, 2026, 1290, 'Milltek Sport', 'https://parts.carvia.app/affiliate/part-milltek-golf?utm_source=carvia&utm_medium=studio', 'exhaust-dual-carbon'),
-  ('Remus Quad Sport Exhaust', 'exhaust', 'BMW', '320d', 2019, 2026, 1750, 'Remus', 'https://parts.carvia.app/affiliate/part-remus-bmw?utm_source=carvia&utm_medium=studio', 'exhaust-quad-titanium'),
-  ('CUPRA Quad Titanium Tips', 'exhaust', 'SEAT', 'Leon', 2020, 2026, 1090, 'CUPRA Racing', 'https://parts.carvia.app/affiliate/part-leon-cupra-exhaust?utm_source=carvia&utm_medium=studio', 'exhaust-dual-carbon'),
-  ('KW Variant 3 Coilover', 'suspension', 'Audi', 'A3 Sedan', 2013, 2026, 1990, 'KW Suspensions', 'https://parts.carvia.app/affiliate/part-kw-v3-a3?utm_source=carvia&utm_medium=studio', 'suspension-coilover-street'),
-  ('H&R Street Performance', 'suspension', 'SEAT', 'Leon', 2020, 2026, 1190, 'H&R Spezialfedern', 'https://parts.carvia.app/affiliate/part-hr-leon?utm_source=carvia&utm_medium=studio', 'suspension-coilover-street'),
-  ('Bilstein B16 PSS10', 'suspension', 'BMW', '320d', 2019, 2026, 2190, 'Bilstein', 'https://parts.carvia.app/affiliate/part-bilstein-b16-bmw?utm_source=carvia&utm_medium=studio', 'suspension-coilover-track'),
-  ('Eibach Pro-Street-S', 'suspension', 'Volkswagen', 'Golf', 2020, 2026, 1090, 'Eibach', 'https://parts.carvia.app/affiliate/part-eibach-golf?utm_source=carvia&utm_medium=studio', 'suspension-coilover-street'),
-  ('Maxton Carbon Aero Kit', 'bodykit', 'Audi', 'A3 Sedan', 2021, 2026, 690, 'Maxton Design', 'https://parts.carvia.app/affiliate/part-maxton-a3-kit?utm_source=carvia&utm_medium=studio', 'bodykit-carbon-lip'),
-  ('Prior Widebody Aero Kit', 'bodykit', 'BMW', '320d', 2019, 2026, 3900, 'Prior Design', 'https://parts.carvia.app/affiliate/part-prior-bmw-wide?utm_source=carvia&utm_medium=studio', 'bodykit-wide-arch'),
-  ('CUPRA Aero Splitter Kit', 'bodykit', 'SEAT', 'Leon', 2020, 2026, 620, 'CUPRA Racing', 'https://parts.carvia.app/affiliate/part-leon-aero-kit?utm_source=carvia&utm_medium=studio', 'bodykit-carbon-lip'),
-  ('Carbon Diffuser & Skirts', 'bodykit', 'CUPRA', 'Formentor', 2021, 2026, 1250, 'Maxton Design', 'https://parts.carvia.app/affiliate/part-formentor-diffuser?utm_source=carvia&utm_medium=studio', 'bodykit-diffuser')
+  ('OZ Racing Ultraleggera 19"', 'wheels', 'Audi', 'A3 Sedan', 2013, 2026, 1480, 'OZ Racing', 'https://parts.infricar.app/affiliate/part-oz-ultraleggera-a3?utm_source=carvia&utm_medium=studio', 'wheel-forged-5spoke'),
+  ('Audi Sport Cast 19"', 'wheels', 'Audi', 'A3 Sedan', 2021, 2026, 1150, 'Audi Genuine Accessories', 'https://parts.infricar.app/affiliate/part-audi-sport-cast-a3?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
+  ('BBS CH-R 19"', 'wheels', 'Volkswagen', 'Golf', 2020, 2026, 1690, 'BBS', 'https://parts.infricar.app/affiliate/part-bbs-chr-golf?utm_source=carvia&utm_medium=studio', 'wheel-forged-5spoke'),
+  ('HRE FF11 20"', 'wheels', 'BMW', '320d', 2019, 2026, 2350, 'HRE Performance Wheels', 'https://parts.infricar.app/affiliate/part-hre-ff11-bmw?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
+  ('Vossen HF-5 21"', 'wheels', 'CUPRA', 'Formentor', 2021, 2026, 2790, 'Vossen Wheels', 'https://parts.infricar.app/affiliate/part-vossen-hf5-formentor?utm_source=carvia&utm_medium=studio', 'wheel-aero-disc'),
+  ('SEAT FR Performance 18"', 'wheels', 'SEAT', 'Leon', 2020, 2026, 980, 'SEAT Sport', 'https://parts.infricar.app/affiliate/part-seat-fr-leon?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
+  ('AMG Multi-Spoke 19"', 'wheels', 'Mercedes-Benz', 'All', 2019, 2026, 1890, 'Mercedes-AMG', 'https://parts.infricar.app/affiliate/part-amg-mercedes?utm_source=carvia&utm_medium=studio', 'wheel-forged-5spoke'),
+  ('Volkswagen Estoril 19"', 'wheels', 'Volkswagen', 'All', 2019, 2026, 1320, 'Volkswagen R', 'https://parts.infricar.app/affiliate/part-vw-estoril?utm_source=carvia&utm_medium=studio', 'wheel-mesh-titanium'),
+  ('Carbon Ducktail Spoiler', 'spoiler', 'Audi', 'A3 Sedan', 2021, 2026, 420, 'Maxton Design', 'https://parts.infricar.app/affiliate/part-duckspoiler-a3?utm_source=carvia&utm_medium=studio', 'spoiler-ducktail'),
+  ('M Performance Rear Lip', 'spoiler', 'BMW', '320d', 2019, 2026, 560, 'BMW M Performance', 'https://parts.infricar.app/affiliate/part-mperf-bmw?utm_source=carvia&utm_medium=studio', 'spoiler-ducktail'),
+  ('Swan-Neck Rear Wing', 'spoiler', 'CUPRA', 'Formentor', 2021, 2026, 890, 'Prior Design', 'https://parts.infricar.app/affiliate/part-swanneck-formentor?utm_source=carvia&utm_medium=studio', 'spoiler-swan-neck'),
+  ('Clubsport Roof Spoiler', 'spoiler', 'Volkswagen', 'Golf', 2020, 2026, 390, 'Volkswagen R', 'https://parts.infricar.app/affiliate/part-golf-clubsport-spoiler?utm_source=carvia&utm_medium=studio', 'spoiler-roof'),
+  ('FR Roof Spoiler Extension', 'spoiler', 'SEAT', 'Leon', 2020, 2026, 310, 'SEAT Sport', 'https://parts.infricar.app/affiliate/part-leon-roof-spoiler?utm_source=carvia&utm_medium=studio', 'spoiler-roof'),
+  ('Akrapovič Evolution Line', 'exhaust', 'Audi', 'A3 Sedan', 2013, 2026, 2190, 'Akrapovič', 'https://parts.infricar.app/affiliate/part-akrapovic-a3?utm_source=carvia&utm_medium=studio', 'exhaust-quad-titanium'),
+  ('Milltek Cat-Back System', 'exhaust', 'Volkswagen', 'Golf', 2020, 2026, 1290, 'Milltek Sport', 'https://parts.infricar.app/affiliate/part-milltek-golf?utm_source=carvia&utm_medium=studio', 'exhaust-dual-carbon'),
+  ('Remus Quad Sport Exhaust', 'exhaust', 'BMW', '320d', 2019, 2026, 1750, 'Remus', 'https://parts.infricar.app/affiliate/part-remus-bmw?utm_source=carvia&utm_medium=studio', 'exhaust-quad-titanium'),
+  ('CUPRA Quad Titanium Tips', 'exhaust', 'SEAT', 'Leon', 2020, 2026, 1090, 'CUPRA Racing', 'https://parts.infricar.app/affiliate/part-leon-cupra-exhaust?utm_source=carvia&utm_medium=studio', 'exhaust-dual-carbon'),
+  ('KW Variant 3 Coilover', 'suspension', 'Audi', 'A3 Sedan', 2013, 2026, 1990, 'KW Suspensions', 'https://parts.infricar.app/affiliate/part-kw-v3-a3?utm_source=carvia&utm_medium=studio', 'suspension-coilover-street'),
+  ('H&R Street Performance', 'suspension', 'SEAT', 'Leon', 2020, 2026, 1190, 'H&R Spezialfedern', 'https://parts.infricar.app/affiliate/part-hr-leon?utm_source=carvia&utm_medium=studio', 'suspension-coilover-street'),
+  ('Bilstein B16 PSS10', 'suspension', 'BMW', '320d', 2019, 2026, 2190, 'Bilstein', 'https://parts.infricar.app/affiliate/part-bilstein-b16-bmw?utm_source=carvia&utm_medium=studio', 'suspension-coilover-track'),
+  ('Eibach Pro-Street-S', 'suspension', 'Volkswagen', 'Golf', 2020, 2026, 1090, 'Eibach', 'https://parts.infricar.app/affiliate/part-eibach-golf?utm_source=carvia&utm_medium=studio', 'suspension-coilover-street'),
+  ('Maxton Carbon Aero Kit', 'bodykit', 'Audi', 'A3 Sedan', 2021, 2026, 690, 'Maxton Design', 'https://parts.infricar.app/affiliate/part-maxton-a3-kit?utm_source=carvia&utm_medium=studio', 'bodykit-carbon-lip'),
+  ('Prior Widebody Aero Kit', 'bodykit', 'BMW', '320d', 2019, 2026, 3900, 'Prior Design', 'https://parts.infricar.app/affiliate/part-prior-bmw-wide?utm_source=carvia&utm_medium=studio', 'bodykit-wide-arch'),
+  ('CUPRA Aero Splitter Kit', 'bodykit', 'SEAT', 'Leon', 2020, 2026, 620, 'CUPRA Racing', 'https://parts.infricar.app/affiliate/part-leon-aero-kit?utm_source=carvia&utm_medium=studio', 'bodykit-carbon-lip'),
+  ('Carbon Diffuser & Skirts', 'bodykit', 'CUPRA', 'Formentor', 2021, 2026, 1250, 'Maxton Design', 'https://parts.infricar.app/affiliate/part-formentor-diffuser?utm_source=carvia&utm_medium=studio', 'bodykit-diffuser')
 on conflict (name, compatible_make, compatible_model, compatible_year_start) do update
   set category = excluded.category,
       compatible_year_end = excluded.compatible_year_end,

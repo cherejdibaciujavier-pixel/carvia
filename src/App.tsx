@@ -41,7 +41,7 @@ function ScrollToTop() {
 }
 
 function PageFallback() {
-  return <div className="min-h-dvh bg-[#050507]" aria-label="Loading CarVia" />;
+  return <div className="min-h-dvh bg-[#050507]" aria-label="Loading Infricar" />;
 }
 
 export function App() {

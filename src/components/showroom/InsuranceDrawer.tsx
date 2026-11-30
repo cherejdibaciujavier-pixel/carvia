@@ -129,7 +129,7 @@ export function InsuranceDrawer({ open, onOpenChange }: InsuranceDrawerProps) {
                     <span className="text-[11.5px] text-slate-500">/mo</span>
                   </p>
                   <a
-                    href={`https://insurance.carvia.app/quote/${offer.insurer.toLowerCase()}?make=${encodeURIComponent(
+                    href={`https://insurance.infricar.app/quote/${offer.insurer.toLowerCase()}?make=${encodeURIComponent(
                       activeVehicle.make,
                     )}&model=${encodeURIComponent(activeVehicle.model)}&year=${activeVehicle.year}`}
                     target="_blank"

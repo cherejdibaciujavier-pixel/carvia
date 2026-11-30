@@ -1,4 +1,4 @@
-/* CarVia: Firebase Cloud Messaging background worker.
+/* Infricar: Firebase Cloud Messaging background worker.
  * Config arrives as query parameters when the page registers this worker;
  * no secrets are committed here. */
 /* global importScripts, firebase */
@@ -22,7 +22,7 @@ try {
     const messaging = firebase.messaging();
 
     messaging.onBackgroundMessage((payload) => {
-      const title = payload.notification?.title || 'CarVia';
+      const title = payload.notification?.title || 'Infricar';
       const options = {
         body: payload.notification?.body || 'You have a new cockpit alert.',
         icon: '/icons/icon-192.png',
@@ -33,5 +33,5 @@ try {
     });
   }
 } catch (error) {
-  console.warn('[CarVia] messaging worker init skipped', error);
+  console.warn('[Infricar] messaging worker init skipped', error);
 }

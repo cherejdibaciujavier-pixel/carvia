@@ -1,5 +1,14 @@
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
+import {
+  formatCurrency,
+  formatCurrencyCents,
+  formatDateValue,
+  formatDateTimeValue,
+  formatDistance,
+  formatNumber as formatLocalisedNumber,
+  formatShortDateValue,
+} from '@/i18n/format';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -19,59 +28,20 @@ export const uuid = () => {
   });
 };
 
-const euro = new Intl.NumberFormat('en-IE', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-});
-
-const euroCents = new Intl.NumberFormat('en-IE', {
-  style: 'currency',
-  currency: 'EUR',
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-
-export const formatEuro = (value: number) => euro.format(Math.round(value || 0));
-export const formatEuroCents = (value: number) => euroCents.format(value || 0);
-
-export const formatKm = (value: number) =>
-  `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(Math.max(0, Math.round(value)))} km`;
+// Formatting follows the active locale through the shared Intl helpers.
+export const formatEuro = formatCurrency;
+export const formatEuroCents = formatCurrencyCents;
+export const formatKm = formatDistance;
 
 export const formatNumber = (value: number, digits = 0) =>
-  new Intl.NumberFormat('en-GB', {
-    minimumFractionDigits: digits,
-    maximumFractionDigits: digits,
-  }).format(Number.isFinite(value) ? value : 0);
+  formatLocalisedNumber(value, digits);
 
 export const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-export function formatDate(value: string | Date | null | undefined) {
-  if (!value) return 'N/A';
-  const date = typeof value === 'string' ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return 'N/A';
-  return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-}
-
-export function formatShortDate(value: string | Date | null | undefined) {
-  if (!value) return 'N/A';
-  const date = typeof value === 'string' ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return 'N/A';
-  return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-}
-
-export function formatDateTime(value: string | Date | null | undefined) {
-  if (!value) return 'N/A';
-  const date = typeof value === 'string' ? new Date(value) : value;
-  if (Number.isNaN(date.getTime())) return 'N/A';
-  return date.toLocaleString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
+export const formatDate = formatDateValue;
+export const formatShortDate = formatShortDateValue;
+export const formatDateTime = formatDateTimeValue;
 
 export const isoDate = (date = new Date()) => date.toISOString().slice(0, 10);
 

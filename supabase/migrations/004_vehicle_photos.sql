@@ -1,5 +1,5 @@
 -- ---------------------------------------------------------------------------
--- CarVia 004 — real owner vehicle photos
+-- Infricar 004 — real owner vehicle photos
 -- Idempotent. Apply after 003_expanded_vehicle_catalog.sql.
 -- ---------------------------------------------------------------------------
 

@@ -20,6 +20,7 @@ import {
   startStripeCheckout,
   type BillingInterval,
 } from '@/lib/billing';
+import { useI18n } from '@/i18n';
 import { PRO_ONLY_FEATURES } from '@/lib/plans';
 import { PRO_PRICING } from '@/lib/entitlements';
 import { useAuth, useGarage } from '@/lib/store';
@@ -87,7 +88,7 @@ const COPY: Record<
       'One-click UTF-8 CSV / Excel export with dates, odometers, litres, prices, stations and notes.',
   },
   generic: {
-    label: 'CarVia Pro',
+    label: 'Infricar Pro',
     title: 'Everything the cockpit can do.',
     subtitle:
       'The full ownership stack for people who keep their cars properly: unlimited cars, vault, passport and analytics.',
@@ -138,6 +139,7 @@ function UpgradeModal({
   reason: UpgradeReason;
   onOpenChange: (open: boolean) => void;
 }) {
+  const { t } = useI18n();
   const { mode, entitlements, setPreviewTier, upgradeLocally } = useGarage();
   const { canSelfActivate } = useAuth();
   const { toast } = useToast();
@@ -224,7 +226,7 @@ function UpgradeModal({
         {!isPro ? (
           <div className="rounded-2xl border border-white/[0.08] bg-[#0F1116] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[12px] text-[#949BA8]">CarVia Pro</p>
+              <p className="text-[12px] text-[#949BA8]">Infricar Pro</p>
               <span className="text-[10.5px] text-[#68707E]">Save 35% annually</span>
             </div>
 
@@ -240,7 +242,7 @@ function UpgradeModal({
                     : 'border-white/[0.08] hover:border-white/15',
                 )}
               >
-                <span className="text-[11.5px] font-medium text-porcelain">Annual</span>
+                <span className="text-[11.5px] font-medium text-porcelain">{t.upgrade.annual}</span>
                 <span className="mt-1 block font-num text-[11px] text-[#68707E]">€39 / yr</span>
               </button>
               <button
@@ -254,7 +256,7 @@ function UpgradeModal({
                     : 'border-white/[0.08] hover:border-white/15',
                 )}
               >
-                <span className="text-[11.5px] font-medium text-porcelain">Monthly</span>
+                <span className="text-[11.5px] font-medium text-porcelain">{t.upgrade.monthly}</span>
                 <span className="mt-1 block font-num text-[11px] text-[#68707E]">€4.99 / mo</span>
               </button>
             </div>
@@ -263,7 +265,7 @@ function UpgradeModal({
               <div>
                 <p className="font-num font-num-lg text-4xl text-porcelain" aria-live="polite">
                   <Money value={monthlyPrice} />
-                  <span className="num-unit ml-1">/ mo</span>
+                  <span className="num-unit ml-1">{t.upgrade.perMonth}</span>
                 </p>
                 <p className="mt-2 text-[11px] text-[#68707E]">
                   {annual ? 'Billed €39 yearly, VAT included' : 'Cancel anytime, VAT included'}

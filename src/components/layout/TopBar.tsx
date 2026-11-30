@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Bell, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '@/i18n';
 import { useAuth, useGarage } from '@/lib/store';
 import { pendingAlerts, dueLabel } from '@/lib/maintenance';
 import { cn } from '@/lib/utils';
@@ -15,6 +16,7 @@ interface TopBarProps {
 }
 
 export function TopBar({ onAddVehicle, onTabChange, onUpgrade }: TopBarProps) {
+  const { t, serviceLabel } = useI18n();
   const { activeVehicle, mode, garage, isPremium, tier, setPreviewTier, syncStatus } = useGarage();
   const { user } = useAuth();
   const [alertsOpen, setAlertsOpen] = useState(false);
@@ -49,10 +51,11 @@ export function TopBar({ onAddVehicle, onTabChange, onUpgrade }: TopBarProps) {
         <div className="flex min-w-0 items-center gap-3">
           <Link
             to="/"
-            aria-label="CarVia home"
+            aria-label="Infricar home"
+            translate="no"
             className="focus-ring shrink-0 rounded-md font-display text-[13px] font-medium tracking-[0.24em] text-[#ECEEF2]"
           >
-            CARVIA
+            INFRICAR
           </Link>
           <span className="hidden h-4 w-px bg-white/[0.08] sm:block" />
           <div className="hidden min-w-0 sm:block">
@@ -139,7 +142,7 @@ export function TopBar({ onAddVehicle, onTabChange, onUpgrade }: TopBarProps) {
               onClick={onUpgrade}
               className="focus-ring hidden h-7 items-center rounded-full border border-white/[0.08] px-3 text-[11px] font-medium text-[#ECEEF2] transition-colors hover:border-white/20 sm:flex"
             >
-              Go Pro
+              {t.actions.goPro}
             </button>
           ) : (
             <span className="hidden rounded-full border border-white/[0.06] px-2.5 py-1 text-[10.5px] text-[#949BA8] sm:inline-flex">
@@ -153,7 +156,7 @@ export function TopBar({ onAddVehicle, onTabChange, onUpgrade }: TopBarProps) {
               aria-label="Create a free account"
               className="focus-ring flex h-7 items-center rounded-full bg-[#ECEEF2] px-3 text-[11px] font-semibold text-[#050507] transition-colors hover:bg-white"
             >
-              Start free
+              {t.actions.startFree}
             </Link>
           ) : (
             <button
@@ -176,7 +179,7 @@ export function TopBar({ onAddVehicle, onTabChange, onUpgrade }: TopBarProps) {
             onClick={onUpgrade}
             className="text-[11px] font-medium text-[#ECEEF2]"
           >
-            Go Pro
+            {t.actions.goPro}
           </button>
         ) : null}
       </div>
@@ -217,7 +220,9 @@ export function TopBar({ onAddVehicle, onTabChange, onUpgrade }: TopBarProps) {
                     )}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[11.5px] font-medium text-[#ECEEF2]">{alert.rule.type}</p>
+                    <p className="truncate text-[11.5px] font-medium text-[#ECEEF2]">
+                      {serviceLabel(alert.rule.type)}
+                    </p>
                     <p className="text-[11px] text-[#68707E]">{dueLabel(alert)}</p>
                   </div>
                 </div>

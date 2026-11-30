@@ -5,6 +5,6 @@ export function registerServiceWorker() {
   try {
     registerSW({ immediate: true });
   } catch (error) {
-    console.warn('[CarVia] service worker registration skipped', error);
+    console.warn('[Infricar] service worker registration skipped', error);
   }
 }

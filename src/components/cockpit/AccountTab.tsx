@@ -3,6 +3,7 @@ import {
   Check,
   Cookie,
   ExternalLink,
+  Globe,
   KeyRound,
   LogOut,
   Plus,
@@ -14,6 +15,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AmbientVideo } from '@/components/effects/AmbientVideo';
 import { DataRightsCard } from '@/components/account/DataRightsCard';
 import { AccessCodeForm } from '@/components/billing/AccessCodeForm';
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
+import { useI18n } from '@/i18n';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
@@ -42,6 +45,7 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
     mode,
   } = useGarage();
   const { toast } = useToast();
+  const { t, locale, vehicleCount, serviceLabel } = useI18n();
   const navigate = useNavigate();
   const { enabled: ambientEnabled, setEnabled: setAmbientEnabled, reducedMotion } = useAmbientVideos();
 
@@ -106,9 +110,9 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
         />
         <div className="relative flex flex-col gap-7 p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div className="min-w-0 max-w-xl">
-            <p className="text-[12px] text-[#949BA8]">CarVia Plan</p>
+            <p className="text-[12px] text-[#949BA8]">Infricar Plan</p>
             <h1 className="mt-2 font-display text-2xl font-medium leading-[1.04] tracking-[-0.03em] text-porcelain sm:text-3xl">
-              {mode === 'demo' ? 'Demo explorer' : isPremium ? 'Pro member' : 'Free account'}
+              {mode === 'demo' ? 'Demo explorer' : isPremium ? t.plan.pro : t.plan.free}
             </h1>
             <p className="mt-2 truncate text-[12.5px] text-[#949BA8]">
               {mode === 'demo' ? 'Sample garage, isolated from production data' : user?.email ?? profile?.email ?? 'Signed in'}
@@ -133,7 +137,7 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
               <>
                 {!isPremium ? (
                   <Button size="sm" onClick={onUpgrade}>
-                    Go Pro
+                    {t.actions.goPro}
                   </Button>
                 ) : (
                   <span className="text-[11.5px] text-[#949BA8]">Pro active</span>
@@ -147,7 +151,7 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
                   }}
                 >
                   <LogOut className="h-3.5 w-3.5" />
-                  Sign out
+                  {t.actions.signOut}
                 </Button>
               </>
             )}
@@ -161,6 +165,21 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
           only. Add the Supabase keys to enable cloud auth, sync and RLS.
         </p>
       ) : null}
+
+      <section className="rounded-2xl border border-white/[0.06] bg-[#0F1116] p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Globe className="h-4 w-4 text-[#68707E]" />
+            <div>
+              <h2 className="text-[12.5px] text-porcelain">{t.language.label}</h2>
+              <p className="mt-0.5 text-[11.5px] text-[#68707E]">
+                {locale.toUpperCase()} · {t.tagline}
+              </p>
+            </div>
+          </div>
+          <LanguageSwitcher />
+        </div>
+      </section>
 
       {mode === 'live' ? (
         <section className="rounded-2xl border border-white/[0.06] bg-[#0F1116] p-6">
@@ -182,7 +201,7 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
           <div>
             <h2 className="text-[12px] text-[#949BA8]">Garage</h2>
             <p className="mt-1 text-[11.5px] text-[#68707E]">
-              {garage.vehicles.length} vehicle{garage.vehicles.length === 1 ? '' : 's'}
+              {vehicleCount(garage.vehicles.length)}
               {mode === 'demo'
                 ? ' · preview garage'
                 : tier === 'free'
@@ -204,7 +223,10 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
                 <div key={vehicle.id} className="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="truncate text-[12.5px] font-medium text-porcelain">
+                      <p
+                        translate="no"
+                        className="truncate text-[12.5px] font-medium text-porcelain"
+                      >
                         {vehicle.make} {vehicle.model}
                       </p>
                       {active ? <span className="text-[11px] text-[#68707E]">Active</span> : null}
@@ -377,7 +399,7 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
           ))}
         </div>
         <p className="mt-3 text-[11.5px] leading-[1.65] text-[#68707E]">
-          CarVia stores vehicle telemetry, service logs and fuel records to provide the cockpit. Use
+          Infricar stores vehicle telemetry, service logs and fuel records to provide the cockpit. Use
           Privacy and Data Rights above to export or erase your data at any time.
         </p>
       </section>

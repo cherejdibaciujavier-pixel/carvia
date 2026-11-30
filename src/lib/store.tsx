@@ -150,7 +150,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .eq('id', id)
       .maybeSingle();
     if (error) {
-      console.warn('[CarVia] profile read failed', error.message);
+      console.warn('[Infricar] profile read failed', error.message);
     }
     if (data) return profileFromRow(data as Record<string, unknown>);
 
@@ -160,7 +160,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select('*')
       .maybeSingle();
     if (insertError) {
-      console.warn('[CarVia] profile bootstrap failed', insertError.message);
+      console.warn('[Infricar] profile bootstrap failed', insertError.message);
       return {
         id,
         email,
@@ -349,7 +349,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (supabase) {
       const { error } = await supabase.rpc('delete_my_account');
       if (error) {
-        console.warn('[CarVia] account deletion failed', error.message);
+        console.warn('[Infricar] account deletion failed', error.message);
         return {
           error:
             'The secure deletion routine is not available yet. Apply supabase/security_hardening.sql, then try again. Your data has not been changed.',
@@ -383,7 +383,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (tier: SubscriptionTier) => {
       /* Cloud tiers are written by the Stripe webhook with the service role. */
       if (supabase) {
-        console.warn('[CarVia] subscription_tier is server-managed; client update refused.');
+        console.warn('[Infricar] subscription_tier is server-managed; client update refused.');
         return;
       }
       if (!LOCAL_AUTH_ENABLED) return;
@@ -407,7 +407,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           .from('profiles')
           .update({ cookie_preferences: preferences })
           .eq('id', user.id);
-        if (error) console.warn('[CarVia] cookie preference sync failed', error.message);
+        if (error) console.warn('[Infricar] cookie preference sync failed', error.message);
       }
     },
     [user],
@@ -619,14 +619,14 @@ export function GarageProvider({
       void Promise.resolve(operation)
         .then(({ error }) => {
           if (error) {
-            console.warn('[CarVia] cloud write failed', error.message);
+            console.warn('[Infricar] cloud write failed', error.message);
             setSyncStatus('offline');
           } else {
             setSyncStatus('synced');
           }
         })
         .catch((error: unknown) => {
-          console.warn('[CarVia] cloud write failed', error);
+          console.warn('[Infricar] cloud write failed', error);
           setSyncStatus('offline');
         })
         .finally(() => onSettled?.());
@@ -659,7 +659,7 @@ export function GarageProvider({
         if (failure) {
           // Keep the last good garage on screen instead of wiping it during a
           // transient network or RLS failure.
-          console.warn('[CarVia] garage refresh failed', failure.message);
+          console.warn('[Infricar] garage refresh failed', failure.message);
           setSyncStatus('offline');
           return;
         }
@@ -706,7 +706,7 @@ export function GarageProvider({
         setSyncRevision((revision) => revision + 1);
         setSyncStatus('synced');
       } catch (error) {
-        console.warn('[CarVia] garage refresh failed', error);
+        console.warn('[Infricar] garage refresh failed', error);
         setSyncStatus('offline');
       } finally {
         if (initial) setLoading(false);
@@ -799,7 +799,7 @@ export function GarageProvider({
       .on('postgres_changes', { event: '*', schema: 'public', table: 'vehicle_documents' }, schedule)
       .subscribe((status) => {
         if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-          console.warn('[CarVia] realtime unavailable; focus refresh remains active.');
+          console.warn('[Infricar] realtime unavailable; focus refresh remains active.');
         }
       });
     return () => {

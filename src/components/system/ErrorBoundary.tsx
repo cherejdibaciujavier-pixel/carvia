@@ -12,7 +12,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('[CarVia] render failed', error, info.componentStack);
+    console.error('[Infricar] render failed', error, info.componentStack);
   }
 
   render() {
@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
 
     return (
       <div className="flex min-h-dvh flex-col items-center justify-center bg-[#050507] px-6 text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#68707E]">CarVia</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#68707E]">Infricar</p>
         <h1 className="mt-5 font-display text-3xl font-medium tracking-[-0.03em] text-[#ECEEF2]">
           Something went wrong
         </h1>

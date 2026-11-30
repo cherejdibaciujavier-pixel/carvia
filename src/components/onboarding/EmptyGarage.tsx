@@ -34,7 +34,7 @@ export function EmptyGarage({ onAddVehicle }: { onAddVehicle: () => void }) {
           <span className="metal-text">The cockpit calibrates around it.</span>
         </h2>
         <p className="mt-4 max-w-lg text-[13.5px] leading-relaxed text-[#949BA8]">
-          No pre-filled cars, no sample mileage. Pick your make, model, year and engine. CarVia
+          No pre-filled cars, no sample mileage. Pick your make, model, year and engine. Infricar
           derives the body style, the depreciation curve and the exact tuning catalog for that car.
         </p>
 

@@ -7,12 +7,12 @@
 export const LEGAL_UPDATED = '27 November 2026';
 
 export const OPERATOR = {
-  legalName: 'CarVia Operator, S.L.',
-  tradeName: 'CarVia',
+  legalName: 'Infricar Operator, S.L.',
+  tradeName: 'Infricar',
   taxId: 'NIF / CIF / VAT number',
   address: 'Registered street address, city, postal code, Spain',
-  email: 'legal@carvia.app',
-  privacyEmail: 'privacy@carvia.app',
+  email: 'legal@infricar.app',
+  privacyEmail: 'privacy@infricar.app',
   phone: '+34 000 000 000',
   registry: 'Commercial registry, volume, folio and sheet',
   dpo: 'Data protection contact',

@@ -1,5 +1,5 @@
 -- ---------------------------------------------------------------------------
--- CarVia 003 — expanded global vehicle catalog (generated)
+-- Infricar 003 — expanded global vehicle catalog (generated)
 -- Source: src/lib/catalog-data.json
 -- Regenerate: node scripts/generate-catalog-migration.mjs
 -- 96 make/model/generation/engine combinations across 20 manufacturers.

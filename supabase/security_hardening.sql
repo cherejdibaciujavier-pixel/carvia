@@ -1,5 +1,5 @@
 -- ===========================================================================
--- CarVia security hardening
+-- Infricar security hardening
 -- Idempotent. Apply after 005_drop_legacy_3d.sql.
 --
 -- Covers:

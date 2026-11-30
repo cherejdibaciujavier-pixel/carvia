@@ -10,7 +10,7 @@ export function AuthRoute() {
   return (
     <AuthProvider>
       <ToastProvider>
-        <Suspense fallback={<div className="min-h-dvh bg-[#050507]" aria-label="Loading CarVia" />}>
+        <Suspense fallback={<div className="min-h-dvh bg-[#050507]" aria-label="Loading Infricar" />}>
           <AuthPage />
         </Suspense>
       </ToastProvider>

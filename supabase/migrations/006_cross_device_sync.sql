@@ -1,5 +1,5 @@
 -- ---------------------------------------------------------------------------
--- CarVia 006 - cross-device cloud sync
+-- Infricar 006 - cross-device cloud sync
 -- Idempotent. Apply after 005_drop_legacy_3d.sql.
 --
 -- Adds the canonical photo path, the framing value, the private vault table

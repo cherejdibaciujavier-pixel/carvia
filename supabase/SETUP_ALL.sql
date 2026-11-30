@@ -1,5 +1,5 @@
 -- ===========================================================================
--- CarVia · complete Supabase setup
+-- Infricar · complete Supabase setup
 -- Paste this entire file into the Supabase SQL Editor and run it once.
 -- Idempotent: safe to run again after future changes.
 --

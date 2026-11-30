@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/components/ui/toast';
+import { useI18n } from '@/i18n';
 import { enablePushNotifications, pushSupported } from '@/lib/notifications';
 import { useAuth, useGarage } from '@/lib/store';
 import {
@@ -79,6 +80,7 @@ export function MaintenanceTab({ onLogService }: MaintenanceTabProps) {
     () => (activeVehicle ? serviceStatuses(activeVehicle, logs) : []),
     [activeVehicle, logs],
   );
+  const { serviceLabel } = useI18n();
   const health = activeVehicle ? vehicleHealthScore(activeVehicle, logs) : 100;
   const sortedHistory = useMemo(
     () => [...logs].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()),
@@ -246,7 +248,9 @@ export function MaintenanceTab({ onLogService }: MaintenanceTabProps) {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-[13px] font-medium text-porcelain">{status.rule.type}</p>
+                    <p className="text-[13px] font-medium text-porcelain">
+                      {serviceLabel(status.rule.type)}
+                    </p>
                     <span className={`text-[11px] ${toneText[status.state]}`}>{labelFor[status.state]}</span>
                   </div>
                   <p className="mt-1.5 text-[11.5px] leading-[1.6] text-[#68707E]">
@@ -276,7 +280,7 @@ export function MaintenanceTab({ onLogService }: MaintenanceTabProps) {
                     <Progress
                       value={status.health}
                       tone={status.state === 'overdue' ? 'crimson' : status.state === 'due-soon' ? 'amber' : 'emerald'}
-                      label={`${status.rule.type} health`}
+                      label={`${serviceLabel(status.rule.type)} health`}
                     />
                     <p className="mt-2 text-[11px] text-[#68707E]">{dueLabel(status)}</p>
                   </div>

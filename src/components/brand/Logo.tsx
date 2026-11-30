@@ -1,3 +1,4 @@
+import { useI18n } from '@/i18n';
 import { cn } from '@/lib/utils';
 
 export function LogoMark({ className }: { className?: string }) {
@@ -30,16 +31,23 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 export function Logo({ className, compact }: { className?: string; compact?: boolean }) {
+  const { t } = useI18n();
   return (
     <span className={cn('flex items-center gap-2.5', className)}>
       <LogoMark />
       {!compact ? (
         <span className="flex flex-col leading-none">
-          <span className="font-display text-[15px] font-medium tracking-[0.24em] text-porcelain">
-            CARVIA
+          <span
+            className="font-display text-[15px] font-medium tracking-[0.24em] text-porcelain"
+            translate="no"
+          >
+            INFRICAR
           </span>
-          <span className="mt-1 text-[8.5px] uppercase tracking-[0.3em] text-slate-500">
-            Ownership, made calm
+          <span
+            className="mt-1 text-[8.5px] uppercase tracking-[0.3em] text-slate-500"
+            translate="no"
+          >
+            {t.tagline}
           </span>
         </span>
       ) : null}

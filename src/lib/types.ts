@@ -22,6 +22,8 @@ export interface CookiePreferences {
   analytics: boolean;
   marketing: boolean;
   updated_at: string;
+  /** BCP-47 base tag of the cockpit language, e.g. "ro". */
+  locale?: string;
 }
 
 export interface Profile {

@@ -156,7 +156,7 @@ export function PricingSection() {
               to="/auth?mode=signup&plan=pro"
               className={cn(buttonVariants({ variant: 'premium' }), 'mt-6 w-full')}
             >
-              Get CarVia Pro
+              Get Infricar Pro
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <p className="mt-3 text-center text-[11.5px] text-[#68707E]">

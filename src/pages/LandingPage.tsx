@@ -18,6 +18,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Logo } from '@/components/brand/Logo';
+import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher';
 import { AreaChart } from '@/components/charts/AreaChart';
 import { PricingSection } from '@/components/landing/PricingSection';
 import { FuelTrendChart } from '@/components/charts/FuelTrendChart';
@@ -42,7 +43,7 @@ const CHAPTERS = [
   {
     index: '01',
     title: 'Predictive maintenance',
-    copy: 'Oil, filters, brakes, timing and inspections stay on schedule. CarVia counts down by distance and date, so you know what is coming before it becomes urgent.',
+    copy: 'Oil, filters, brakes, timing and inspections stay on schedule. Infricar counts down by distance and date, so you know what is coming before it becomes urgent.',
   },
   {
     index: '02',
@@ -52,7 +53,7 @@ const CHAPTERS = [
   {
     index: '03',
     title: 'Automatic trips',
-    copy: 'Turn on trip detection and CarVia notices when you drive, measures the distance and asks before adding it to your odometer.',
+    copy: 'Turn on trip detection and Infricar notices when you drive, measures the distance and asks before adding it to your odometer.',
   },
   {
     index: '04',
@@ -234,9 +235,10 @@ export function LandingPage() {
           <Link
             to="/"
             className="focus-ring shrink-0 rounded-md font-display text-[16px] font-medium tracking-[0.18em] text-[#ECEEF2]"
-            aria-label="CarVia home"
+            aria-label="Infricar home"
+            translate="no"
           >
-            CarVia
+            INFRICAR
           </Link>
 
           <nav
@@ -259,6 +261,7 @@ export function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-3 sm:gap-5">
+            <LanguageSwitcher />
             <Link
               to="/demo"
               className="focus-ring hidden text-[12.5px] text-[#949BA8] transition-colors hover:text-[#ECEEF2] sm:inline"
@@ -705,7 +708,7 @@ export function LandingPage() {
               <span className="metal-text"> logged for you.</span>
             </h2>
             <p className="body-copy mt-5">
-              CarVia can notice when you start driving and measure the distance for you. When you
+              Infricar can notice when you start driving and measure the distance for you. When you
               stop, it asks once before adding the trip to your odometer.
             </p>
             <ul className="mt-7 space-y-3.5 text-[13px] leading-[1.65] text-[#9CA3B0]">
@@ -823,7 +826,7 @@ export function LandingPage() {
             </div>
           </div>
           <div className="mt-12 flex flex-col gap-3 border-t border-white/[0.06] pt-6 text-[11.5px] text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} CarVia. Built for the car you actually drive.</p>
+            <p>© {new Date().getFullYear()} Infricar. Built for the car you actually drive.</p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <button
                 type="button"

@@ -65,7 +65,7 @@ export function IntroSplash() {
           key="carvia-intro"
           role="dialog"
           aria-modal="true"
-          aria-label="CarVia launch intro"
+          aria-label="Infricar launch intro"
           className="fixed inset-0 z-[200] overflow-hidden bg-obsidian"
           initial={{ opacity: 1, clipPath: IRIS_OPEN }}
           animate={{ opacity: 1, clipPath: IRIS_OPEN }}

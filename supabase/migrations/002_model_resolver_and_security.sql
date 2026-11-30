@@ -1,5 +1,5 @@
 -- ---------------------------------------------------------------------------
--- CarVia 002 — universal 3D model resolver + subscription hardening
+-- Infricar 002 — universal 3D model resolver + subscription hardening
 -- Idempotent. Apply after 001_initial_autolog.sql.
 -- ---------------------------------------------------------------------------
 

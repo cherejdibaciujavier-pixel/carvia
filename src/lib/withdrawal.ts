@@ -75,7 +75,7 @@ export async function submitWithdrawal(
     });
     if (insertError) {
       error = insertError.message;
-      console.warn('[CarVia] withdrawal record not stored in Supabase', insertError.message);
+      console.warn('[Infricar] withdrawal record not stored in Supabase', insertError.message);
     } else {
       record.storage = 'cloud';
     }
@@ -110,7 +110,7 @@ export function formatWithdrawalMoment(iso: string) {
 export function buildWithdrawalReceipt(record: WithdrawalRecord) {
   const moment = formatWithdrawalMoment(record.receivedAt);
   return [
-    'CarVia withdrawal confirmation',
+    'Infricar withdrawal confirmation',
     '=============================',
     '',
     `Reference: ${record.reference}`,
@@ -122,13 +122,13 @@ export function buildWithdrawalReceipt(record: WithdrawalRecord) {
     `Email: ${record.email}`,
     `Subscription or order reference: ${record.orderReference}`,
     '',
-    'Statement: I withdraw from the CarVia subscription contract identified above.',
+    'Statement: I withdraw from the Infricar subscription contract identified above.',
     '',
     'This receipt records the date and time the declaration was received.',
-    'No reason is required. CarVia will confirm by email and process the',
+    'No reason is required. Infricar will confirm by email and process the',
     'withdrawal without undue delay.',
     '',
-    'CarVia',
+    'Infricar',
     'This file is a durable confirmation for your records.',
   ].join('\n');
 }

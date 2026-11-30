@@ -17,6 +17,7 @@ import { useUpgrade } from '@/components/billing/UpgradeModal';
 import { useToast } from '@/components/ui/toast';
 import { CockpitSkeleton } from '@/components/system/CockpitSkeleton';
 import { FirstVehicleOnboarding } from '@/components/onboarding/FirstVehicleOnboarding';
+import { useI18n } from '@/i18n';
 import { useAuth, useGarage } from '@/lib/store';
 import { SERVICE_INTERVALS, dueLabel, pendingAlerts } from '@/lib/maintenance';
 import { useGpsTelemetry } from '@/lib/telemetry';
@@ -38,7 +39,8 @@ export function CockpitPage() {
   } = useGarage();
   const { openUpgrade } = useUpgrade();
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { user, profile, updateCookiePreferences } = useAuth();
+  const { locale } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get('tab');
   const queryTab = (rawTab === 'studio' ? 'garage' : rawTab) as CockpitTab | null;
@@ -64,6 +66,20 @@ export function CockpitPage() {
   useEffect(() => {
     window.localStorage.setItem('carvia.gps.enabled', gpsEnabled ? '1' : '0');
   }, [gpsEnabled]);
+
+  // The chosen language follows the account across devices.
+  useEffect(() => {
+    if (!profile) return;
+    const current = profile.cookie_preferences;
+    if (current?.locale === locale) return;
+    void updateCookiePreferences({
+      necessary: true,
+      analytics: current?.analytics ?? false,
+      marketing: current?.marketing ?? false,
+      updated_at: new Date().toISOString(),
+      locale,
+    });
+  }, [locale, profile, updateCookiePreferences]);
 
   const onboardingKey = user ? `carvia.onboarding.v1.${user.id}` : null;
 
@@ -95,7 +111,7 @@ export function CockpitPage() {
     const key = `carvia.alerted.${activeVehicle.id}.${new Date().toISOString().slice(0, 10)}`;
     if (window.localStorage.getItem(key)) return;
     showLocalNotification(
-      'CarVia service alert',
+      'Infricar service alert',
       `${alerts[0].rule.type} · ${dueLabel(alerts[0])}`,
     );
     window.localStorage.setItem(key, '1');

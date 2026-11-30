@@ -1,4 +1,4 @@
-# CarVia
+# Infricar
 
 **Automotive intelligence cockpit** — predictive maintenance, real-time depreciation, smart fuel
 logging, GPS trip detection and a cinematic garage built around a real photo of your own car.

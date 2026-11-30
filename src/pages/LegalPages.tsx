@@ -37,7 +37,7 @@ export function LegalShell({
           className="focus-ring flex items-center gap-1.5 text-[11.5px] text-silver transition-colors hover:text-porcelain"
         >
           <ArrowLeft className="h-3 w-3" />
-          Back to CarVia
+          Back to Infricar
         </Link>
       </header>
 
@@ -106,7 +106,7 @@ export function LegalShell({
           </div>
           <p className="mt-4 text-[11.5px] leading-relaxed text-slate-500">
             Operator details marked [REPLACE BEFORE LAUNCH] must be completed before a commercial
-            launch. This page describes how CarVia works. It is not a substitute for advice from
+            launch. This page describes how Infricar works. It is not a substitute for advice from
             qualified counsel in your jurisdiction.
           </p>
         </footer>
@@ -155,11 +155,11 @@ export function LegalNoticePage() {
     <LegalShell
       title="Legal Notice"
       icon={<Building2 className="h-4 w-4 text-telemetry-cyan" />}
-      intro="Information for users of CarVia under Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE) and the EU e-Commerce Directive."
+      intro="Information for users of Infricar under Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE) and the EU e-Commerce Directive."
     >
       <Section title="Operator identification">
         <p>
-          CarVia is a software service for vehicle ownership records, reminders and document
+          Infricar is a software service for vehicle ownership records, reminders and document
           storage. The operator responsible for this website is identified below.
         </p>
         <dl className="mt-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-2">
@@ -176,7 +176,7 @@ export function LegalNoticePage() {
 
       <Section title="Activity">
         <p>
-          CarVia provides a web application and progressive web app for recording fuel and
+          Infricar provides a web application and progressive web app for recording fuel and
           maintenance history, tracking service dates, storing vehicle documents, producing an
           owner photo garage and generating an informational resale summary. Vehicle valuations,
           consumption figures and service reminders are estimates generated from the data you
@@ -220,7 +220,7 @@ export function LegalNoticePage() {
 
       <Section title="Intellectual property">
         <p>
-          The CarVia name, interface, source code, written content and visual design are protected
+          The Infricar name, interface, source code, written content and visual design are protected
           by intellectual property law. Vehicle reference data is used for identification only.
           Manufacturer names and model names remain the property of their owners and are used
           descriptively. You may not copy, resell or redistribute the service or its catalog data
@@ -230,7 +230,7 @@ export function LegalNoticePage() {
 
       <Section title="Liability">
         <p>
-          CarVia takes reasonable care to keep the service accurate and available, but does not
+          Infricar takes reasonable care to keep the service accurate and available, but does not
           guarantee uninterrupted access or that estimates match a market sale, a workshop quote or
           an official roadworthiness result. Nothing in this notice limits rights that consumers
           have under mandatory EU or Spanish law.
@@ -257,7 +257,7 @@ export function PrivacyPage() {
     <LegalShell
       title="Privacy Policy"
       icon={<ShieldCheck className="h-4 w-4 text-telemetry-cyan" />}
-      intro="How CarVia processes personal data under the EU General Data Protection Regulation (GDPR) and Spanish data protection law. Data minimisation is the default: you choose what to add, detection is opt-in, and analytics stay off until you consent."
+      intro="How Infricar processes personal data under the EU General Data Protection Regulation (GDPR) and Spanish data protection law. Data minimisation is the default: you choose what to add, detection is opt-in, and analytics stay off until you consent."
     >
       <Section title="1. Data controller">
         <p>
@@ -298,7 +298,7 @@ export function PrivacyPage() {
           </li>
           <li>
             <span className="text-porcelain">Billing data:</span> plan status, billing interval,
-            invoice references and the Stripe customer identifier. CarVia never receives or stores
+            invoice references and the Stripe customer identifier. Infricar never receives or stores
             your full card number.
           </li>
           <li>
@@ -311,7 +311,7 @@ export function PrivacyPage() {
       <Section title="3. OCR runs on your device">
         <p className="rounded-xl border border-telemetry-emerald/20 bg-telemetry-emerald/[0.06] px-4 py-3 text-telemetry-emerald/90">
           Receipt and document scanning runs 100% locally in your browser. The image is read on your
-          device to extract text. It is not uploaded to CarVia servers and it is not sent to any
+          device to extract text. It is not uploaded to Infricar servers and it is not sent to any
           third party for text recognition. Only text you choose to save becomes part of your
           records. If you attach the original file to the document vault, that file is stored in
           your private folder.
@@ -346,7 +346,7 @@ export function PrivacyPage() {
 
       <Section title="5. Recipients and sub-processors">
         <p>
-          CarVia does not sell personal data. Access is limited to the providers below, each bound
+          Infricar does not sell personal data. Access is limited to the providers below, each bound
           by a data processing agreement and only for the stated purpose.
         </p>
         <div className="mt-3 overflow-hidden rounded-2xl border border-white/[0.06]">
@@ -441,14 +441,14 @@ export function PrivacyPage() {
           Supabase Row Level Security restricts every row to its owner. Storage policies isolate
           each account to a folder named with its user identifier. All traffic uses TLS. No
           service-role key is ever shipped to the browser. Passwords are handled by Supabase Auth
-          and are never visible to CarVia. If a breach affects your rights, we notify the
+          and are never visible to Infricar. If a breach affects your rights, we notify the
           supervisory authority within 72 hours and affected users without undue delay.
         </p>
       </Section>
 
       <Section title="10. Automated decisions, children and changes">
         <p>
-          CarVia does not make automated decisions that produce legal or similarly significant
+          Infricar does not make automated decisions that produce legal or similarly significant
           effects. Valuations and reminders are informational calculations. The service is intended
           for people aged 18 or over. We may update this policy when the service changes, and the
           date at the top of the page always reflects the current version.
@@ -467,11 +467,11 @@ export function TermsPage() {
     <LegalShell
       title="Terms of Service"
       icon={<FileText className="h-4 w-4 text-telemetry-cyan" />}
-      intro="These terms govern your use of CarVia and form a contract between you and the operator identified on the Legal Notice page. They include mandatory EU consumer information, subscription rules and the 14-day right of withdrawal."
+      intro="These terms govern your use of Infricar and form a contract between you and the operator identified on the Legal Notice page. They include mandatory EU consumer information, subscription rules and the 14-day right of withdrawal."
     >
       <Section title="1. The service">
         <p>
-          CarVia records fuel and maintenance history, tracks service dates, stores vehicle
+          Infricar records fuel and maintenance history, tracks service dates, stores vehicle
           documents, displays an owner photo garage and generates an informational resale summary.
           Vehicle reference data, market values, consumption figures and service reminders are
           estimates produced from the data you enter. They are not an official mechanical
@@ -501,7 +501,7 @@ export function TermsPage() {
           takes effect.
         </p>
         <p>
-          Payment is handled by Stripe Payments Europe, Ltd. CarVia never sees or stores your full
+          Payment is handled by Stripe Payments Europe, Ltd. Infricar never sees or stores your full
           card details. Invoices and receipts are available through the Stripe customer portal.
         </p>
       </Section>
@@ -546,14 +546,14 @@ export function TermsPage() {
         <p>
           Do not attempt to access another account, bypass Row Level Security, scrape the catalogs
           at scale, upload malware, or use a vehicle photo you do not own to misrepresent a car for
-          sale. Do not use CarVia as a substitute for a statutory roadworthiness test or a
+          sale. Do not use Infricar as a substitute for a statutory roadworthiness test or a
           professional inspection.
         </p>
       </Section>
 
       <Section title="7. Your content and data">
         <p>
-          You keep ownership of your vehicle data, photos, documents and notes. You grant CarVia a
+          You keep ownership of your vehicle data, photos, documents and notes. You grant Infricar a
           limited licence to store, resize and display them only to operate the service for you.
           Data is isolated per account through Row Level Security and owner-folder storage policies.
           You can export your data as JSON and delete your account at any time in Account, Privacy
@@ -563,7 +563,7 @@ export function TermsPage() {
 
       <Section title="8. Availability and changes">
         <p>
-          We work to keep CarVia available, but maintenance, provider incidents or events outside our
+          We work to keep Infricar available, but maintenance, provider incidents or events outside our
           control may interrupt it. We may improve, change or retire features, and we will give
           reasonable notice of changes that materially reduce a paid feature. If a change is not
           acceptable, you may cancel and receive a proportionate refund for the unused period.
@@ -572,7 +572,7 @@ export function TermsPage() {
 
       <Section title="9. Liability">
         <p>
-          To the extent permitted by law, CarVia is not liable for indirect losses, lost profits or
+          To the extent permitted by law, Infricar is not liable for indirect losses, lost profits or
           decisions taken solely on an estimate. Nothing in these terms excludes or limits liability
           for death or personal injury caused by negligence, fraud, or any right that consumers have
           under mandatory EU or Spanish law.
@@ -619,12 +619,12 @@ export function CookiesPage() {
     <LegalShell
       title="Cookie and Local Storage Policy"
       icon={<Cookie className="h-4 w-4 text-telemetry-cyan" />}
-      intro="CarVia uses the smallest set of cookies and local storage needed to run the cockpit. Optional categories stay off until you accept them, and no third-party analytics script is loaded by default."
+      intro="Infricar uses the smallest set of cookies and local storage needed to run the cockpit. Optional categories stay off until you accept them, and no third-party analytics script is loaded by default."
     >
       <Section title="How this policy works">
         <p>
           Cookies, local storage and IndexedDB all store small pieces of data in your browser. The
-          table below lists every entry CarVia can write, why it exists and how long it lasts.
+          table below lists every entry Infricar can write, why it exists and how long it lasts.
           Strictly necessary entries cannot be switched off because the service would stop working.
           Optional entries are controlled by the consent notice.
         </p>
@@ -680,15 +680,15 @@ export function CookiesPage() {
           Analytics and affiliate marketing are off by default. No analytics script, pixel or
           third-party tag is loaded until you choose Accept all. If you accept marketing, a click on
           a tuning part or insurance offer writes a 30-day attribution cookie so the supplier can
-          recognise the referral. Accepting is never a condition for using CarVia.
+          recognise the referral. Accepting is never a condition for using Infricar.
         </p>
       </Section>
 
       <Section title="Third-party checkout">
         <p>
-          When you start a Pro checkout you leave CarVia for Stripe. Stripe may set its own
+          When you start a Pro checkout you leave Infricar for Stripe. Stripe may set its own
           strictly necessary fraud-prevention cookies on its checkout domain, under the Stripe
-          privacy policy. CarVia does not control those cookies and does not receive card data.
+          privacy policy. Infricar does not control those cookies and does not receive card data.
         </p>
       </Section>
 

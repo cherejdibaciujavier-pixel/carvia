@@ -17,8 +17,8 @@ export default defineConfig({
         'media/garage/*.jpg',
       ],
       manifest: {
-        name: 'CarVia',
-        short_name: 'CarVia',
+        name: 'Infricar',
+        short_name: 'Infricar',
         description:
           "Keep your car's value, service dates, fuel costs and documents in one place.",
         theme_color: '#050507',

@@ -1,5 +1,5 @@
 -- ---------------------------------------------------------------------------
--- CarVia 005 — remove legacy 3D showroom schema
+-- Infricar 005 — remove legacy 3D showroom schema
 -- Idempotent. Apply after 004_vehicle_photos.sql.
 --
 -- The client no longer loads GLB assets or resolver functions. These columns

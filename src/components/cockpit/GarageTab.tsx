@@ -163,7 +163,10 @@ export function GarageTab({ onUpgrade }: GarageTabProps) {
         <div className="relative flex flex-col gap-6 p-6 md:flex-row md:items-end md:justify-between md:p-8">
           <div className="min-w-0">
             <p className="text-[12px] text-[#949BA8]">Garage</p>
-            <h1 className="mt-2 font-display text-2xl font-medium leading-[1.04] tracking-[-0.03em] text-porcelain sm:text-3xl">
+            <h1
+              translate="no"
+              className="mt-2 font-display text-2xl font-medium leading-[1.04] tracking-[-0.03em] text-porcelain sm:text-3xl"
+            >
               {vehicle.make} <span className="metal-text">{vehicle.model}</span>
             </h1>
             <p className="mt-2 text-[12.5px] leading-[1.65] text-[#949BA8]">

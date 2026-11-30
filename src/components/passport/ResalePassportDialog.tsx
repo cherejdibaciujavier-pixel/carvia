@@ -69,7 +69,7 @@ export function ResalePassportDialog({
     if (!opened) {
       toast({
         title: 'Pop-up blocked',
-        description: 'Allow pop-ups for CarVia to open the print-ready passport PDF.',
+        description: 'Allow pop-ups for Infricar to open the print-ready passport PDF.',
         tone: 'warning',
       });
       return;
@@ -133,7 +133,7 @@ export function ResalePassportDialog({
                     key={cell}
                     className="font-display text-2xl font-semibold uppercase tracking-[0.3em] text-porcelain"
                   >
-                    CarVia Preview
+                    Infricar Preview
                   </span>
                 ))}
               </div>
@@ -145,7 +145,7 @@ export function ResalePassportDialog({
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.07] px-5 py-4">
             <div>
               <p className="font-sans text-[11.5px] uppercase tracking-[0.10em] text-slate-500">
-                CarVia · Resale Passport
+                Infricar · Resale Passport
               </p>
               <p className="mt-1 text-[12px] text-porcelain">
                 {entitlements.canExportResalePdf ? 'Owner-verified record' : 'Watermarked live preview'}
