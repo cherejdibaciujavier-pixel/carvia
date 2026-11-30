@@ -1,0 +1,6 @@
+project_id = "carvia"
+
+# Optional AI studio-enhancement function (background removal). Deploy it only
+# when a provider is configured; the client degrades to the original photo.
+# [functions.enhance-vehicle-photo]
+# verify_jwt = true
