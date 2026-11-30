@@ -54,11 +54,12 @@ export const fr: Dict = {
   },
   purchase: {
     price: "Prix d'achat",
-    hint: "Sert à estimer la valeur de marché actuelle et la dépréciation.",
+    hint: "Indiquez ce que vous avez payé pour la voiture afin de calculer une valeur de marché et une dépréciation réalistes.",
     mileage: "Kilométrage à l'achat",
     mileageHint: "Laisse vide si tu l'as achetée avec le kilométrage actuel.",
     currentMileage: "Kilométrage actuel (km)",
     addPrice: "Ajouter le prix d'achat",
+    setPrice: "Définir le prix d’achat",
   },
   fuel: {
     title: 'Enregistrer un plein',

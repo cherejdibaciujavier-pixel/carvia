@@ -53,11 +53,12 @@ export const zh: Dict = {
   },
   purchase: {
     price: "购买价格",
-    hint: "用于估算当前市值和折旧。",
+    hint: "请输入购车金额，以便计算真实的市场价值与折旧。",
     mileage: "购买时里程",
     mileageHint: "若按当前里程购入可留空。",
     currentMileage: "当前里程（公里）",
     addPrice: "添加购买价格",
+    setPrice: "设置购车价格",
   },
   fuel: {
     title: '记录加油',

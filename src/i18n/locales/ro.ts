@@ -54,11 +54,12 @@ export const ro: Dict = {
   },
   purchase: {
     price: "Preț de achiziție",
-    hint: "Folosit pentru estimarea valorii de piață și a deprecierii.",
+    hint: "Introdu cât ai plătit pe mașină pentru a calcula o valoare de piață și o depreciere realiste.",
     mileage: "Kilometraj la achiziție",
     mileageHint: "Completează doar dacă ai cumpărat mașina la un kilometraj mai mic.",
     currentMileage: "Kilometraj actual (km)",
     addPrice: "Adaugă prețul de achiziție",
+    setPrice: "Setează prețul de achiziție",
   },
   fuel: {
     title: 'Adaugă alimentare',

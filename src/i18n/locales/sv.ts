@@ -53,11 +53,12 @@ export const sv: Dict = {
   },
   purchase: {
     price: "Inköpspris",
-    hint: "Används för att uppskatta aktuellt marknadsvärde och värdeminskning.",
+    hint: "Ange vad du betalade för bilen för att beräkna ett realistiskt marknadsvärde och värdeminskning.",
     mileage: "Mätarställning vid köp",
     mileageHint: "Lämna tomt om du köpte bilen med nuvarande mätarställning.",
     currentMileage: "Aktuell mätarställning (km)",
     addPrice: "Lägg till inköpspris",
+    setPrice: "Ange inköpspris",
   },
   fuel: {
     title: 'Logga tankning',

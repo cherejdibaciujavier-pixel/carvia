@@ -84,6 +84,7 @@ export interface Dict {
     mileageHint: string;
     currentMileage: string;
     addPrice: string;
+    setPrice: string;
   };
   fuel: {
     title: string;

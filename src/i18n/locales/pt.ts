@@ -54,11 +54,12 @@ export const pt: Dict = {
   },
   purchase: {
     price: "Preço de compra",
-    hint: "Usado para estimar o valor de mercado atual e a depreciação.",
+    hint: "Indique quanto pagou pelo carro para calcular um valor de mercado e uma depreciação realistas.",
     mileage: "Quilometragem na compra",
     mileageHint: "Deixa vazio se compraste o carro com a quilometragem atual.",
     currentMileage: "Quilometragem atual (km)",
     addPrice: "Adicionar preço de compra",
+    setPrice: "Definir preço de compra",
   },
   fuel: {
     title: 'Registar abastecimento',

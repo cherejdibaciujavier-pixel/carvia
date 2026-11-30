@@ -54,11 +54,12 @@ export const de: Dict = {
   },
   purchase: {
     price: "Kaufpreis",
-    hint: "Dient zur Schätzung von aktuellem Marktwert und Wertverlust.",
+    hint: "Gib an, was du für das Auto bezahlt hast, um einen realistischen Marktwert und Abschreibung zu berechnen.",
     mileage: "Kilometerstand beim Kauf",
     mileageHint: "Leer lassen, wenn du das Auto mit dem aktuellen Kilometerstand gekauft hast.",
     currentMileage: "Aktueller Kilometerstand (km)",
     addPrice: "Kaufpreis hinzufügen",
+    setPrice: "Kaufpreis festlegen",
   },
   fuel: {
     title: 'Tanken erfassen',

@@ -23,6 +23,7 @@ import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/components/ui/toast';
 import { useAmbientVideos } from '@/lib/ambientVideos';
 import { DEFAULT_CONSENT, readConsent, writeConsent } from '@/lib/consent';
+import { hasPurchasePrice } from '@/lib/depreciation';
 import { enablePushNotifications, pushGranted, pushSupported, syncPushToken } from '@/lib/notifications';
 import { useAuth, useGarage } from '@/lib/store';
 import type { CookiePreferences, Vehicle } from '@/lib/types';
@@ -263,7 +264,9 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
                     </div>
                     <p className="mt-1 text-[11.5px] text-[#68707E]">
                       {vehicle.year} · {vehicle.engine} · {formatKm(vehicle.current_mileage)} ·{' '}
-                      {formatEuro(vehicle.current_estimated_value)} est. value
+                      {hasPurchasePrice(vehicle)
+                        ? `${formatEuro(vehicle.current_estimated_value)} est. value`
+                        : '—'}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">

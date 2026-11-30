@@ -54,11 +54,12 @@ export const cs: Dict = {
   },
   purchase: {
     price: "Kupní cena",
-    hint: "Slouží k odhadu aktuální tržní hodnoty a znehodnocení.",
+    hint: "Zadejte, kolik jste za auto zaplatili, abyste vypočítali reálnou tržní hodnotu a amortizaci.",
     mileage: "Stav tachometru při koupi",
     mileageHint: "Nech prázdné, pokud jsi auto koupil s aktuálním stavem.",
     currentMileage: "Aktuální stav tachometru (km)",
     addPrice: "Přidat kupní cenu",
+    setPrice: "Nastavit kupní cenu",
   },
   fuel: {
     title: 'Přidat tankování',

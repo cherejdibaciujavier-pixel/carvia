@@ -359,7 +359,7 @@ export function OverviewTab({
               suffix: null,
               note: hasPrice
                 ? `${formatEuro(depreciatedAmount(vehicle))} depreciation`
-                : t.purchase.addPrice,
+                : t.purchase.setPrice,
               format: (n: number) => formatEuro(n),
             },
             {
@@ -428,7 +428,7 @@ export function OverviewTab({
                 <div>
                   <p className="text-[11px] text-[#68707E]">True cost / mo</p>
                   <p className="font-num mt-1.5 text-[17px] text-porcelain">
-                    <Money value={trueCost} />
+                    {hasPrice ? <Money value={trueCost} /> : '—'}
                   </p>
                 </div>
                 <div>
@@ -457,7 +457,7 @@ export function OverviewTab({
                     className="select-none font-num text-[15px] text-[#68707E] blur-[5px]"
                     aria-hidden
                   >
-                    <Money value={trueCost} />
+                    {hasPrice ? <Money value={trueCost} /> : '—'}
                   </span>
                   <span className="flex items-center gap-1 text-[11.5px] font-medium text-[#ECEEF2]">
                     Unlock <Lock className="h-2.5 w-2.5" />
@@ -547,7 +547,7 @@ export function OverviewTab({
                   className="mt-4"
                   onClick={onSetPurchasePrice}
                 >
-                  {t.purchase.addPrice}
+                  {t.purchase.setPrice}
                 </Button>
               </div>
             )}

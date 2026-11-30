@@ -53,11 +53,12 @@ export const ko: Dict = {
   },
   purchase: {
     price: "구매 가격",
-    hint: "현재 시장 가치와 감가상각을 추정하는 데 사용됩니다.",
+    hint: "실제 시장 가치와 감가상각을 계산하려면 차량 구입 금액을 입력하세요.",
     mileage: "구매 시 주행거리",
     mileageHint: "현재 주행거리로 구매했다면 비워 두세요.",
     currentMileage: "현재 주행거리(km)",
     addPrice: "구매 가격 추가",
+    setPrice: "구매 가격 설정",
   },
   fuel: {
     title: '주유 기록',

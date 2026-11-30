@@ -54,11 +54,12 @@ export const es: Dict = {
   },
   purchase: {
     price: "Precio de compra",
-    hint: "Se usa para estimar el valor de mercado y la depreciación.",
+    hint: "Introduce lo que pagaste por el coche para calcular un valor de mercado y una depreciación realistas.",
     mileage: "Kilometraje en la compra",
     mileageHint: "Déjalo vacío si lo compraste con el kilometraje actual.",
     currentMileage: "Kilometraje actual (km)",
     addPrice: "Añadir precio de compra",
+    setPrice: "Definir precio de compra",
   },
   fuel: {
     title: 'Registrar repostaje',

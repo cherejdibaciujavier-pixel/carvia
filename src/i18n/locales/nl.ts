@@ -54,11 +54,12 @@ export const nl: Dict = {
   },
   purchase: {
     price: "Aankoopprijs",
-    hint: "Gebruikt om de huidige marktwaarde en waardevermindering te schatten.",
+    hint: "Vul in wat je voor de auto hebt betaald om een realistische marktwaarde en afschrijving te berekenen.",
     mileage: "Kilometerstand bij aankoop",
     mileageHint: "Leeg laten als je hem met de huidige kilometerstand kocht.",
     currentMileage: "Huidige kilometerstand (km)",
     addPrice: "Aankoopprijs toevoegen",
+    setPrice: "Aankoopprijs instellen",
   },
   fuel: {
     title: 'Tankbeurt vastleggen',

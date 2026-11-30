@@ -54,11 +54,12 @@ export const tr: Dict = {
   },
   purchase: {
     price: "Satın alma fiyatı",
-    hint: "Güncel piyasa değerini ve değer kaybını tahmin etmek için kullanılır.",
+    hint: "Gerçekçi piyasa değeri ve değer kaybını hesaplamak için araç için ödediğiniz tutarı girin.",
     mileage: "Satın alma kilometresi",
     mileageHint: "Aracı güncel kilometreyle aldıysan boş bırak.",
     currentMileage: "Güncel kilometre (km)",
     addPrice: "Satın alma fiyatı ekle",
+    setPrice: "Satın alma fiyatını gir",
   },
   fuel: {
     title: 'Yakıt kaydı ekle',

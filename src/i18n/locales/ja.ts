@@ -53,11 +53,12 @@ export const ja: Dict = {
   },
   purchase: {
     price: "購入価格",
-    hint: "現在の市場価値と減価を推定するために使用します。",
+    hint: "実際の市場価値と減価償却を計算するため、車の購入金額を入力してください。",
     mileage: "購入時の走行距離",
     mileageHint: "現在の走行距離で購入した場合は空欄のままで構いません。",
     currentMileage: "現在の走行距離（km）",
     addPrice: "購入価格を追加",
+    setPrice: "購入価格を設定",
   },
   fuel: {
     title: '給油を記録',

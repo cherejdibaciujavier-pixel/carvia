@@ -54,11 +54,12 @@ export const pl: Dict = {
   },
   purchase: {
     price: "Cena zakupu",
-    hint: "Służy do szacowania aktualnej wartości rynkowej i amortyzacji.",
+    hint: "Podaj kwotę zapłaconą za auto, aby obliczyć realną wartość rynkową i amortyzację.",
     mileage: "Przebieg przy zakupie",
     mileageHint: "Zostaw puste, jeśli kupiłeś auto przy obecnym przebiegu.",
     currentMileage: "Aktualny przebieg (km)",
     addPrice: "Dodaj cenę zakupu",
+    setPrice: "Ustaw cenę zakupu",
   },
   fuel: {
     title: 'Dodaj tankowanie',

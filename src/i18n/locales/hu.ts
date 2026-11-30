@@ -54,11 +54,12 @@ export const hu: Dict = {
   },
   purchase: {
     price: "Vételár",
-    hint: "Az aktuális piaci érték és az értékcsökkenés becsléséhez.",
+    hint: "Add meg, mennyit fizettél az autóért, hogy reális piaci értéket és értékcsökkenést számolhassunk.",
     mileage: "Kilométeróra állása vásárláskor",
     mileageHint: "Hagyd üresen, ha a jelenlegi kilométerállással vásároltad.",
     currentMileage: "Jelenlegi kilométeróra állás (km)",
     addPrice: "Vételár hozzáadása",
+    setPrice: "Vételár megadása",
   },
   fuel: {
     title: 'Tankolás rögzítése',

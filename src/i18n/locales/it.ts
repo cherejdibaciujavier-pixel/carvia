@@ -54,11 +54,12 @@ export const it: Dict = {
   },
   purchase: {
     price: "Prezzo di acquisto",
-    hint: "Serve a stimare il valore di mercato attuale e la svalutazione.",
+    hint: "Inserisci quanto hai pagato l’auto per calcolare un valore di mercato e una svalutazione realistici.",
     mileage: "Chilometraggio all'acquisto",
     mileageHint: "Lascia vuoto se l'hai comprata con il chilometraggio attuale.",
     currentMileage: "Chilometraggio attuale (km)",
     addPrice: "Aggiungi prezzo di acquisto",
+    setPrice: "Imposta prezzo d’acquisto",
   },
   fuel: {
     title: 'Registra un rifornimento',

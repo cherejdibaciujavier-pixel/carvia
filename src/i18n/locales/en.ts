@@ -53,11 +53,12 @@ export const en: Dict = {
   },
   purchase: {
     price: "Purchase price",
-    hint: "Used to estimate current market value and depreciation.",
+    hint: "Enter what you paid for the car to calculate realistic market value and depreciation.",
     mileage: "Odometer at purchase",
     mileageHint: "Defaults to the current odometer, so nothing is driven since purchase.",
     currentMileage: "Current mileage (km)",
     addPrice: "Add purchase price",
+    setPrice: "Set purchase price",
   },
   fuel: {
     title: 'Log a refuel',

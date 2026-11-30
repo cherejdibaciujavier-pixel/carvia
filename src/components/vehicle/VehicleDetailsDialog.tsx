@@ -3,9 +3,16 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input, Label } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
+import { useI18n } from '@/i18n';
+import { currencyAffix, formatNumber } from '@/i18n/format';
 import { useGarage } from '@/lib/store';
 import type { Vehicle } from '@/lib/types';
 
+/**
+ * The Garage edit form. It is also what the "Set purchase price" prompt opens,
+ * so the price input is first and always visible, even when the car was added
+ * without one.
+ */
 export function VehicleDetailsDialog({
   open,
   onOpenChange,
@@ -17,10 +24,14 @@ export function VehicleDetailsDialog({
 }) {
   const { updateVehicleDetails } = useGarage();
   const { toast } = useToast();
+  const { t } = useI18n();
+  const affix = currencyAffix();
 
   const [engine, setEngine] = useState(vehicle.engine);
   const [mileage, setMileage] = useState(String(vehicle.current_mileage));
-  const [purchaseMileage, setPurchaseMileage] = useState(String(vehicle.purchase_mileage));
+  const [purchaseMileage, setPurchaseMileage] = useState(
+    vehicle.purchase_mileage > 0 ? String(vehicle.purchase_mileage) : '',
+  );
   const [purchasePrice, setPurchasePrice] = useState(
     vehicle.purchase_price > 0 ? String(vehicle.purchase_price) : '',
   );
@@ -30,7 +41,7 @@ export function VehicleDetailsDialog({
     if (!open) return;
     setEngine(vehicle.engine);
     setMileage(String(vehicle.current_mileage));
-    setPurchaseMileage(String(vehicle.purchase_mileage));
+    setPurchaseMileage(vehicle.purchase_mileage > 0 ? String(vehicle.purchase_mileage) : '');
     setPurchasePrice(vehicle.purchase_price > 0 ? String(vehicle.purchase_price) : '');
     setError(null);
   }, [open, vehicle]);
@@ -84,6 +95,39 @@ export function VehicleDetailsDialog({
     >
       <div className="space-y-4">
         <div>
+          <Label htmlFor="details-purchase-price">{t.purchase.price}</Label>
+          <div className="relative">
+            {affix.before ? (
+              <span
+                translate="no"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-[#68707E]"
+              >
+                {affix.symbol}
+              </span>
+            ) : null}
+            <Input
+              id="details-purchase-price"
+              type="number"
+              inputMode="decimal"
+              min="0"
+              placeholder={formatNumber(14500)}
+              className={affix.before ? 'pl-9' : 'pr-9'}
+              value={purchasePrice}
+              onChange={(event) => setPurchasePrice(event.target.value)}
+            />
+            {affix.before ? null : (
+              <span
+                translate="no"
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[15px] text-[#68707E]"
+              >
+                {affix.symbol}
+              </span>
+            )}
+          </div>
+          <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#68707E]">{t.purchase.hint}</p>
+        </div>
+
+        <div>
           <Label htmlFor="details-engine">Engine</Label>
           <Input
             id="details-engine"
@@ -95,41 +139,31 @@ export function VehicleDetailsDialog({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <Label htmlFor="details-mileage">Current mileage (km)</Label>
+            <Label htmlFor="details-mileage">{t.purchase.currentMileage}</Label>
             <Input
               id="details-mileage"
               type="number"
               inputMode="numeric"
+              min="0"
               value={mileage}
               onChange={(event) => setMileage(event.target.value)}
             />
           </div>
           <div>
-            <Label htmlFor="details-purchase-mileage">Mileage at purchase (km)</Label>
+            <Label htmlFor="details-purchase-mileage">{t.purchase.mileage}</Label>
             <Input
               id="details-purchase-mileage"
               type="number"
               inputMode="numeric"
+              min="0"
               value={purchaseMileage}
-              placeholder="Same as current"
+              placeholder={mileage.trim() === '' ? formatNumber(0) : formatNumber(Number(mileage))}
               onChange={(event) => setPurchaseMileage(event.target.value)}
             />
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#68707E]">
+              {t.purchase.mileageHint}
+            </p>
           </div>
-        </div>
-
-        <div>
-          <Label htmlFor="details-purchase-price">Purchase price (€)</Label>
-          <Input
-            id="details-purchase-price"
-            type="number"
-            inputMode="numeric"
-            value={purchasePrice}
-            placeholder="Leave empty if unknown"
-            onChange={(event) => setPurchasePrice(event.target.value)}
-          />
-          <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
-            Leave it empty to hide value and depreciation instead of guessing a price.
-          </p>
         </div>
 
         {error ? (
@@ -140,9 +174,9 @@ export function VehicleDetailsDialog({
 
         <div className="flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t.actions.cancel}
           </Button>
-          <Button onClick={submit}>Save details</Button>
+          <Button onClick={submit}>{t.actions.save}</Button>
         </div>
       </div>
     </Dialog>
