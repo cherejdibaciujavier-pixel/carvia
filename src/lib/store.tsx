@@ -1144,17 +1144,24 @@ export function GarageProvider({
     (vehicleId: string, input: FuelInput): ActionResult => {
       const vehicle = garage.vehicles.find((entry) => entry.id === vehicleId);
       if (!vehicle) return { ok: false, code: 'NOT_FOUND', error: 'Vehicle not found.' };
+      const round2 = (value: number) => Math.round(value * 100) / 100;
+      const round3 = (value: number) => Math.round(value * 1000) / 1000;
+      const paid = Number.isFinite(input.total_cost) ? Number(input.total_cost) : null;
       const log: FuelLog = {
         id: uuid(),
         vehicle_id: vehicleId,
-        liters: input.liters,
-        price_per_liter: input.price_per_liter,
-        total_cost: Math.round(input.liters * input.price_per_liter * 100) / 100,
+        liters: round2(input.liters),
+        price_per_liter: round3(input.price_per_liter),
+        // The amount at the till is authoritative when the driver entered it.
+        total_cost: paid != null && paid > 0 ? round2(paid) : round2(input.liters * input.price_per_liter),
         mileage: input.mileage,
         station_name: input.station_name,
+        station_key: input.station_key ?? null,
+        fuel_type: input.fuel_type ?? null,
         location_coords: input.location_coords,
         is_full_tank: input.is_full_tank,
         date: input.date,
+        logged_at: input.logged_at ?? new Date().toISOString(),
       };
 
       updateGarage((current) => ({

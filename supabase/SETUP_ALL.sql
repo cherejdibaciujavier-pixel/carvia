@@ -857,3 +857,54 @@ comment on table public.promo_codes is
   'Locked lifetime access codes. Hashes only; clients hold no grant and no policy.';
 comment on function public.redeem_promo_code(text) is
   'Redeems a hashed promo code for auth.uid() and grants lifetime Premium.';
+
+-- ---------------------------------------------------------------------------
+-- 7. Fuel stations: shared prices and richer fuel logs
+-- ---------------------------------------------------------------------------
+create table if not exists public.fuel_station_prices (
+  id uuid primary key default gen_random_uuid(),
+  station_key text not null,
+  name text not null default '',
+  brand text not null default '',
+  fuel_type text not null
+    check (fuel_type in ('diesel', 'petrol95', 'petrol98', 'lpg')),
+  price_per_liter numeric(6, 3) not null check (price_per_liter > 0),
+  lat double precision,
+  lng double precision,
+  reported_by uuid references public.profiles (id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint fuel_station_prices_station_fuel_key unique (station_key, fuel_type)
+);
+
+create index if not exists fuel_station_prices_lookup_idx
+  on public.fuel_station_prices (fuel_type, lat, lng);
+
+alter table public.fuel_station_prices enable row level security;
+
+drop policy if exists "fuel_prices_select_all" on public.fuel_station_prices;
+create policy "fuel_prices_select_all" on public.fuel_station_prices
+  for select using (true);
+
+drop policy if exists "fuel_prices_insert_own" on public.fuel_station_prices;
+create policy "fuel_prices_insert_own" on public.fuel_station_prices
+  for insert to authenticated
+  with check (auth.uid() = reported_by);
+
+drop policy if exists "fuel_prices_update_signed_in" on public.fuel_station_prices;
+create policy "fuel_prices_update_signed_in" on public.fuel_station_prices
+  for update to authenticated
+  using (auth.uid() is not null)
+  with check (auth.uid() = reported_by);
+
+grant select on public.fuel_station_prices to anon, authenticated;
+grant insert, update on public.fuel_station_prices to authenticated;
+
+alter table public.fuel_logs
+  add column if not exists station_key text,
+  add column if not exists fuel_type text,
+  add column if not exists logged_at timestamptz not null default now(),
+  add column if not exists odometer integer generated always as (mileage) stored;
+
+create index if not exists fuel_logs_logged_at_idx
+  on public.fuel_logs (vehicle_id, logged_at desc);

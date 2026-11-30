@@ -96,17 +96,25 @@ export interface MaintenanceLog {
   notes: string;
 }
 
+export type FuelType = 'diesel' | 'petrol95' | 'petrol98' | 'lpg';
+
 export interface FuelLog {
   id: string;
   vehicle_id: string;
   liters: number;
   price_per_liter: number;
   total_cost: number;
+  /** Odometer reading at the pump. Stored as `mileage`, exposed as `odometer` in Postgres. */
   mileage: number;
   station_name: string;
+  /** Provider-stable station id, so prices can be shared between drivers. */
+  station_key?: string | null;
+  fuel_type?: FuelType | null;
   location_coords: { lat: number; lng: number } | null;
   is_full_tank: boolean;
   date: string;
+  /** Exact save time; `date` stays the calendar day the driver chose. */
+  logged_at?: string | null;
 }
 
 export interface TripLog {
@@ -167,9 +175,14 @@ export interface MaintenanceInput {
 export interface FuelInput {
   liters: number;
   price_per_liter: number;
+  /** The amount actually paid, which wins over litres x price when present. */
+  total_cost?: number;
   mileage: number;
   station_name: string;
+  station_key?: string | null;
+  fuel_type?: FuelType | null;
   location_coords: { lat: number; lng: number } | null;
   is_full_tank: boolean;
   date: string;
+  logged_at?: string;
 }

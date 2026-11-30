@@ -62,6 +62,29 @@ export function formatDistance(km: number) {
   return `${distance} km`;
 }
 
+export function formatPricePerLiter(value: number) {
+  return new Intl.NumberFormat(activeLocale, {
+    style: 'currency',
+    currency: 'EUR',
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3,
+  }).format(safe(value));
+}
+
+/** Metres below a kilometre, one decimal above: "800 m" / "1,2 km". */
+export function formatStationDistance(km: number) {
+  const distance = Number.isFinite(km) ? Math.max(0, km) : 0;
+  if (distance < 1) {
+    return `${new Intl.NumberFormat(activeLocale, { maximumFractionDigits: 0 }).format(
+      Math.round(distance * 1000),
+    )} m`;
+  }
+  return `${new Intl.NumberFormat(activeLocale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(distance)} km`;
+}
+
 /** Unit badge only, without a value: "L/100 km" reads the same in every locale. */
 export const fuelEconomyUnit = 'L/100 km';
 

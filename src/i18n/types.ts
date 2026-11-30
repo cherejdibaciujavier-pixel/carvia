@@ -85,6 +85,41 @@ export interface Dict {
     currentMileage: string;
     addPrice: string;
   };
+  fuel: {
+    title: string;
+    description: string;
+    amount: string;
+    amountHint: string;
+    price: string;
+    liters: string;
+    litersHint: string;
+    station: string;
+    stationPlaceholder: string;
+    odometer: string;
+    date: string;
+    fullTank: string;
+    fullTankHint: string;
+    total: string;
+    consumption: string;
+    save: string;
+    saved: string;
+    type: string;
+    types: { diesel: string; petrol95: string; petrol98: string; lpg: string };
+    nearby: {
+      title: string;
+      loading: string;
+      empty: string;
+      denied: string;
+      deniedHint: string;
+      unavailable: string;
+      retry: string;
+      live: string;
+      community: string;
+      average: string;
+      noPrice: string;
+    };
+    errors: { liters: string; price: string; odometer: string; save: string };
+  };
   vehicles: Partial<Record<PluralCategory, string>>;
 }
 

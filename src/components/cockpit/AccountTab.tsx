@@ -23,7 +23,7 @@ import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/components/ui/toast';
 import { useAmbientVideos } from '@/lib/ambientVideos';
 import { DEFAULT_CONSENT, readConsent, writeConsent } from '@/lib/consent';
-import { enablePushNotifications, pushSupported } from '@/lib/notifications';
+import { enablePushNotifications, pushGranted, pushSupported, syncPushToken } from '@/lib/notifications';
 import { useAuth, useGarage } from '@/lib/store';
 import type { CookiePreferences, Vehicle } from '@/lib/types';
 import { formatDate, formatEuro, formatKm } from '@/lib/utils';
@@ -51,12 +51,35 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
 
   const [prefs, setPrefs] = useState<CookiePreferences>(() => readConsent() ?? DEFAULT_CONSENT);
   const [deleteTarget, setDeleteTarget] = useState<Vehicle | null>(null);
-  const [pushEnabled, setPushEnabled] = useState(Boolean(profile?.fcm_token));
+  const [pushEnabled, setPushEnabled] = useState(
+    () => pushGranted() || Boolean(profile?.fcm_token),
+  );
   const [pushPending, setPushPending] = useState(false);
+  const [permissionGranted, setPermissionGranted] = useState(() => pushGranted());
 
   useEffect(() => {
     if (profile?.cookie_preferences) setPrefs(profile.cookie_preferences);
   }, [profile?.cookie_preferences]);
+
+  // Permission granted earlier on this device: keep the token fresh and leave
+  // the switch visibly on, since the browser will not ask again.
+  useEffect(() => {
+    const granted = pushGranted();
+    setPermissionGranted(granted);
+    setPushEnabled(granted || Boolean(profile?.fcm_token));
+  }, [profile?.fcm_token]);
+
+  useEffect(() => {
+    if (!permissionGranted || !user) return;
+    let cancelled = false;
+    void syncPushToken().then(async (token) => {
+      if (cancelled || !token || token === profile?.fcm_token) return;
+      await setFcmToken(token);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [permissionGranted, profile?.fcm_token, setFcmToken, user]);
 
   const savePreferences = async () => {
     const saved = writeConsent({
@@ -70,6 +93,12 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
   };
 
   const togglePush = async (next: boolean) => {
+    // Once the browser has granted permission these alerts stay on: the token is
+    // refreshed silently and the switch cannot be turned off again.
+    if (permissionGranted) {
+      setPushEnabled(true);
+      return;
+    }
     if (!next) {
       setPushEnabled(false);
       await setFcmToken(null);
@@ -80,6 +109,7 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
     const result = await enablePushNotifications();
     setPushPending(false);
     setPushEnabled(result.ok);
+    if (result.ok) setPermissionGranted(pushGranted());
     if (result.token) await setFcmToken(result.token);
     toast({
       title: result.ok ? 'Alerts enabled' : 'Alerts unavailable',
@@ -284,15 +314,16 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
               </div>
             </div>
             <Switch
-              checked={pushEnabled}
-              disabled={pushPending || !pushSupported}
+              checked={permissionGranted ? true : pushEnabled}
+              disabled={pushPending || !pushSupported || permissionGranted}
               onCheckedChange={(next) => void togglePush(next)}
               label="Push notifications"
             />
           </div>
           <p className="mt-4 text-[11.5px] leading-[1.65] text-[#68707E]">
-            Background push uses Firebase Cloud Messaging when the keys are present. Otherwise
-            alerts stay in the cockpit.
+            {permissionGranted
+              ? 'Permission granted on this device, so service and trip alerts stay on and the token is refreshed automatically.'
+              : 'Background push uses Firebase Cloud Messaging when the keys are present. Otherwise alerts stay in the cockpit.'}
           </p>
           {profile?.fcm_token ? (
             <p className="mt-2 truncate text-[10.5px] text-[#68707E]">

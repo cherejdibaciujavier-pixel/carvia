@@ -72,6 +72,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2}'],
+        // The FCM worker has its own scope and must never be precached as an
+        // app asset, or Workbox would install it at "/" and replace itself.
+        globIgnores: ['firebase-messaging-sw.js'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
         runtimeCaching: [
