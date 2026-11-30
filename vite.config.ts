@@ -17,7 +17,7 @@ export default defineConfig({
         'media/garage/*.jpg',
       ],
       manifest: {
-        name: 'CarVia: Ownership, made calm',
+        name: 'CarVia',
         short_name: 'CarVia',
         description:
           "Keep your car's value, service dates, fuel costs and documents in one place.",
@@ -41,6 +41,12 @@ export default defineConfig({
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
+          },
+          {
+            src: '/icons/maskable-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'maskable',
           },
           {
             src: '/icons/maskable-512.png',

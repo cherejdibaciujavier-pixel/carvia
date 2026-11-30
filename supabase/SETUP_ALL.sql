@@ -736,3 +736,124 @@ grant execute on function public.delete_my_account() to authenticated;
 
 comment on function public.delete_my_account() is
   'Deletes the caller, their Storage objects and all cascading rows.';
+
+-- ---------------------------------------------------------------------------
+-- 16. Lifetime Pro access codes (server-verified, never in the bundle)
+-- ---------------------------------------------------------------------------
+create extension if not exists pgcrypto with schema extensions;
+
+create table if not exists public.promo_codes (
+  id uuid primary key default gen_random_uuid(),
+  label text not null unique,
+  code_hash text not null,
+  tier text not null default 'premium'
+    check (tier in ('premium')),
+  max_uses integer not null default 1 check (max_uses > 0),
+  uses_count integer not null default 0
+    check (uses_count >= 0 and uses_count <= max_uses),
+  created_at timestamptz not null default now()
+);
+
+alter table public.promo_codes enable row level security;
+
+-- Locked: no client can read hashes or write counters. Only the RPC below
+-- touches this table, and it runs as the owner with RLS bypassed.
+revoke all on public.promo_codes from anon, authenticated;
+
+-- Founder code: 5 lifetime redemptions, stored only as a bcrypt hash.
+insert into public.promo_codes (label, code_hash, tier, max_uses)
+select 'founder-2026', extensions.crypt('founder2026', extensions.gen_salt('bf')), 'premium', 5
+where not exists (select 1 from public.promo_codes where label = 'founder-2026');
+
+-- The billing guard also accepts a transaction-scoped opt-in that only the
+-- security-definer redemption routine sets, so direct client table updates
+-- remain blocked by the column revokes and this trigger.
+create or replace function public.guard_billing_columns()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+begin
+  if new.subscription_tier is distinct from old.subscription_tier
+     or new.stripe_customer_id is distinct from old.stripe_customer_id then
+    if coalesce(current_setting('carvia.billing_write', true), '') <> 'on'
+       and coalesce(current_setting('role', true), '') <> 'service_role'
+       and coalesce(auth.role(), '') <> 'service_role'
+       and current_user <> 'service_role'
+    then
+      raise exception 'Billing fields can only be changed by the billing service'
+        using errcode = '42501';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+create or replace function public.redeem_promo_code(p_code text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth, extensions
+as $$
+declare
+  caller uuid := auth.uid();
+  probe text := lower(btrim(coalesce(p_code, '')));
+  claim public.promo_codes%rowtype;
+begin
+  if caller is null then
+    return jsonb_build_object('ok', false, 'message', 'Sign in to redeem an access code.');
+  end if;
+  if probe = '' then
+    return jsonb_build_object('ok', false, 'message', 'Enter your access code.');
+  end if;
+
+  -- lower(btrim(...)) means mobile auto-capitalisation never breaks the code.
+  select *
+    into claim
+    from public.promo_codes
+   where code_hash = extensions.crypt(probe, code_hash)
+     for update;
+
+  if not found then
+    return jsonb_build_object('ok', false, 'message', 'That code is not recognised.');
+  end if;
+
+  if claim.uses_count >= claim.max_uses then
+    return jsonb_build_object('ok', false, 'message', 'This code has been fully claimed.');
+  end if;
+
+  update public.promo_codes
+     set uses_count = uses_count + 1
+   where id = claim.id;
+
+  perform set_config('carvia.billing_write', 'on', true);
+
+  update public.profiles
+     set subscription_tier = claim.tier,
+         stripe_customer_id = 'lifetime_founder'
+   where id = caller;
+
+  if not found then
+    insert into public.profiles (id, email, subscription_tier, stripe_customer_id)
+    values (caller, coalesce(auth.jwt() ->> 'email', ''), claim.tier, 'lifetime_founder');
+  end if;
+
+  perform set_config('carvia.billing_write', 'off', true);
+
+  return jsonb_build_object(
+    'ok', true,
+    'message', 'Lifetime Pro active',
+    'tier', claim.tier,
+    'remaining', claim.max_uses - claim.uses_count - 1
+  );
+end;
+$$;
+
+revoke all on function public.redeem_promo_code(text) from public, anon;
+grant execute on function public.redeem_promo_code(text) to authenticated;
+
+comment on table public.promo_codes is
+  'Locked lifetime access codes. Hashes only; clients hold no grant and no policy.';
+comment on function public.redeem_promo_code(text) is
+  'Redeems a hashed promo code for auth.uid() and grants lifetime Premium.';

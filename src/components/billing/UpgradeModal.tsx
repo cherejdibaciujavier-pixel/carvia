@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { AccessCodeForm } from '@/components/billing/AccessCodeForm';
 import { AmbientVideo } from '@/components/effects/AmbientVideo';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -298,6 +299,13 @@ function UpgradeModal({
             <Wallet className="mt-0.5 h-3 w-3 shrink-0 text-[#68707E]" />
             Demo never charges. Preview Pro instantly, or connect Stripe for real checkout.
           </p>
+        ) : null}
+
+        {mode !== 'demo' && !isPro ? (
+          <div className="rounded-2xl border border-white/[0.07] bg-black/20 p-4">
+            <p className="text-[12px] text-[#949BA8]">Have an access code?</p>
+            <AccessCodeForm className="mt-3" />
+          </div>
         ) : null}
 
         {error ? (

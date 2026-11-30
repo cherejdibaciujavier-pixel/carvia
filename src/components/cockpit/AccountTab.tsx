@@ -3,6 +3,7 @@ import {
   Check,
   Cookie,
   ExternalLink,
+  KeyRound,
   LogOut,
   Plus,
   ShieldCheck,
@@ -12,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AmbientVideo } from '@/components/effects/AmbientVideo';
 import { DataRightsCard } from '@/components/account/DataRightsCard';
+import { AccessCodeForm } from '@/components/billing/AccessCodeForm';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
@@ -158,6 +160,21 @@ export function AccountTab({ onAddVehicle, onUpgrade }: AccountTabProps) {
           Supabase is not configured in this environment, so this account is stored on this device
           only. Add the Supabase keys to enable cloud auth, sync and RLS.
         </p>
+      ) : null}
+
+      {mode === 'live' ? (
+        <section className="rounded-2xl border border-white/[0.06] bg-[#0F1116] p-6">
+          <div className="flex items-center gap-2.5">
+            <KeyRound className="h-4 w-4 text-[#68707E]" />
+            <div>
+              <h2 className="text-[12.5px] text-porcelain">Access code</h2>
+              <p className="mt-0.5 text-[11.5px] text-[#68707E]">
+                Lifetime Pro for founding members. Verified on the server.
+              </p>
+            </div>
+          </div>
+          <AccessCodeForm className="mt-4 border-t border-white/[0.06] pt-4" />
+        </section>
       ) : null}
 
       <section className="rounded-2xl border border-white/[0.06] bg-[#0F1116]">
