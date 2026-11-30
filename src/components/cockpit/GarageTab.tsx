@@ -21,6 +21,7 @@ import { DocumentsVault } from '@/components/documents/DocumentsVault';
 import { GarageFramingOverlay } from '@/components/garage/GarageFramingOverlay';
 import { GarageRevealStage } from '@/components/garage/GarageRevealStage';
 import { VehicleSettingsDialog } from '@/components/showroom/VehicleSettingsDialog';
+import { VehicleDetailsDialog } from '@/components/vehicle/VehicleDetailsDialog';
 import { InsuranceDrawer } from '@/components/showroom/InsuranceDrawer';
 import { AmbientVideo } from '@/components/effects/AmbientVideo';
 import { Button } from '@/components/ui/button';
@@ -70,6 +71,7 @@ export function GarageTab({ onUpgrade }: GarageTabProps) {
   const { toast } = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [insuranceOpen, setInsuranceOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [framingOpen, setFramingOpen] = useState(false);
@@ -149,6 +151,7 @@ export function GarageTab({ onUpgrade }: GarageTabProps) {
     <div className="space-y-8">
       <InsuranceDrawer open={insuranceOpen} onOpenChange={setInsuranceOpen} />
       <VehicleSettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} vehicle={vehicle} />
+      <VehicleDetailsDialog open={detailsOpen} onOpenChange={setDetailsOpen} vehicle={vehicle} />
 
       <section className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-[#0F1116]">
         <AmbientVideo
@@ -315,7 +318,7 @@ export function GarageTab({ onUpgrade }: GarageTabProps) {
               Remove photo
             </Button>
           ) : null}
-          <Button size="sm" variant="ghost" onClick={() => setSettingsOpen(true)}>
+          <Button size="sm" variant="ghost" onClick={() => setDetailsOpen(true)}>
             <Settings2 className="h-3.5 w-3.5" />
             Edit details
           </Button>

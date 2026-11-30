@@ -48,7 +48,7 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
   const [bodyTouched, setBodyTouched] = useState(false);
   const [mileage, setMileage] = useState('');
   const [purchasePrice, setPurchasePrice] = useState('');
-  const [purchaseMileage, setPurchaseMileage] = useState('0');
+  const [purchaseMileage, setPurchaseMileage] = useState('');
   const [rate, setRate] = useState('0.3');
   const [paintColor, setPaintColor] = useState(PAINT_SWATCHES[0].hex);
   const [paintFinish, setPaintFinish] = useState<PaintFinish>('Gloss Metallic');
@@ -72,7 +72,7 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
     setBodyTouched(false);
     setMileage('');
     setPurchasePrice('');
-    setPurchaseMileage('0');
+    setPurchaseMileage('');
     setRate('0.3');
     setPaintColor(PAINT_SWATCHES[0].hex);
     setPaintFinish('Gloss Metallic');
@@ -184,16 +184,21 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
     }
 
     const currentMileage = Number(mileage);
-    const price = Number(purchasePrice);
-    const purchaseKm = Number(purchaseMileage || 0);
+    const price = purchasePrice.trim() === '' ? 0 : Number(purchasePrice);
+    // Blank mileage at purchase means you bought it today, at today's odometer.
+    const purchaseKm = purchaseMileage.trim() === '' ? currentMileage : Number(purchaseMileage);
     const depreciation = Number(rate);
 
     if (!Number.isFinite(currentMileage) || currentMileage < 0) {
       setError('Enter the current odometer reading.');
       return;
     }
-    if (!Number.isFinite(price) || price <= 0) {
-      setError('Enter the purchase price.');
+    if (!Number.isFinite(price) || price < 0) {
+      setError('Enter a purchase price, or leave it empty.');
+      return;
+    }
+    if (!Number.isFinite(purchaseKm) || purchaseKm < 0) {
+      setError('Enter the mileage when you bought the car.');
       return;
     }
     if (purchaseKm > currentMileage) {
@@ -444,7 +449,7 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
             />
           </div>
           <div>
-            <Label htmlFor="price">Purchase price (€)</Label>
+            <Label htmlFor="price">Purchase price (€, optional)</Label>
             <Input
               id="price"
               type="number"
@@ -460,7 +465,7 @@ export function AddVehicleDialog({ open, onOpenChange, onUpgrade }: AddVehicleDi
               id="purchase-mileage"
               type="number"
               inputMode="numeric"
-              placeholder="0 for a new car"
+              placeholder="Defaults to current"
               value={purchaseMileage}
               onChange={(event) => setPurchaseMileage(event.target.value)}
             />

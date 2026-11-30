@@ -193,12 +193,6 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
     const modelValue = model.trim();
     const yearValue = Number(year);
     const mileageValue = Math.round(Number(mileage));
-    const age = Math.max(0, new Date().getFullYear() - yearValue);
-    const base = yearValue >= 2022 ? 42_000 : yearValue >= 2016 ? 30_000 : yearValue >= 2010 ? 18_000 : 10_000;
-    const purchasePrice = Math.max(
-      4_500,
-      Math.round(base - Math.min(age, 15) * 900 - Math.max(0, mileageValue - 20_000) * 0.04),
-    );
 
     setSubmitting(true);
     try {
@@ -210,8 +204,11 @@ export function FirstVehicleOnboarding({ open, onOpenChange }: FirstVehicleOnboa
         engine: 'Engine not specified',
         body_style: inferBodyStyle(`${makeValue} ${modelValue}`),
         current_mileage: mileageValue,
-        purchase_price: purchasePrice,
-        purchase_mileage: Math.max(0, mileageValue - 12_000),
+        // Nothing is invented here: the car starts from the odometer the owner
+        // typed and no purchase price, so the Overview asks for one instead of
+        // showing a modelled value built on a guess.
+        purchase_price: 0,
+        purchase_mileage: mileageValue,
         depreciation_rate_per_km: 0.12,
         paint_color: '#0C0D10',
         paint_finish: 'Gloss Metallic',

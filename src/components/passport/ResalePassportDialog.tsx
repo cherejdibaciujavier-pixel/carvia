@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { useToast } from '@/components/ui/toast';
 import { useUpgrade } from '@/components/billing/UpgradeModal';
-import { estimateValue, valueRetention } from '@/lib/depreciation';
+import { estimateValue, hasPurchasePrice, valueRetention } from '@/lib/depreciation';
 import { useVehiclePhoto } from '@/lib/demoPhotoStore';
 import { openResalePassportPdf } from '@/lib/resalePassport';
 import { useGarage } from '@/lib/store';
@@ -40,6 +40,7 @@ export function ResalePassportDialog({
   const fuel = fuelFor(vehicle.id);
   const value = estimateValue(vehicle);
   const retention = valueRetention(vehicle);
+  const hasPrice = hasPurchasePrice(vehicle);
   const services = [...logs].sort((a, b) => a.date.localeCompare(b.date));
   const masked = privacy && entitlements.canUseBuyerPrivacy;
   const totalFuel = fuel.reduce((sum, log) => sum + log.total_cost, 0);
@@ -178,7 +179,7 @@ export function ResalePassportDialog({
 
             <div className="min-w-0">
               <p className="text-[11.5px] text-slate-400">
-                {vehicle.year} · {vehicle.body_style} · {retention}% retained
+                {vehicle.year} · {vehicle.body_style} · {hasPrice ? `${retention}% retained` : 'price not set'}
               </p>
               <h3 className="mt-2 font-display text-2xl font-medium leading-[1.04] tracking-[-0.03em] text-porcelain">
                 {vehicle.make} <span className="text-slate-500">{vehicle.model}</span>
@@ -200,7 +201,9 @@ export function ResalePassportDialog({
                   <p className="flex items-center gap-1 font-sans text-[7.5px] uppercase tracking-[0.12em] text-slate-500">
                     <TrendingDown className="h-2.5 w-2.5" /> Est. value
                   </p>
-                  <p className="font-num mt-1 text-[12px] text-porcelain">{formatEuro(value)}</p>
+                  <p className="font-num mt-1 text-[12px] text-porcelain">
+                    {hasPrice ? formatEuro(value) : '—'}
+                  </p>
                 </div>
               </div>
 

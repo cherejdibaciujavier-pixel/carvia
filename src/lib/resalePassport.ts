@@ -1,4 +1,4 @@
-import { estimateValue, valueRetention } from './depreciation';
+import { estimateValue, hasPurchasePrice, valueRetention } from './depreciation';
 import type { FuelLog, MaintenanceLog, Vehicle } from './types';
 import { formatDate, formatEuro, formatKm } from './utils';
 
@@ -47,6 +47,7 @@ export function buildResalePassportHtml({
 }: PassportInput) {
   const value = estimateValue(vehicle);
   const retention = valueRetention(vehicle);
+  const hasPrice = hasPurchasePrice(vehicle);
   const photo = vehicle.photo_url
     ? new URL(vehicle.photo_url, window.location.href).href
     : '';
@@ -133,8 +134,8 @@ export function buildResalePassportHtml({
         <p class="meta">${esc(vehicle.year)} · ${esc(vehicle.engine)} · ${esc(vehicle.body_style)} · ${esc(vehicle.paint_finish)}</p>
         <div class="value">
           <div><p class="label">Odometer</p><p class="figure">${esc(formatKm(vehicle.current_mileage))}</p></div>
-          <div><p class="label">Est. market value</p><p class="figure">${esc(formatEuro(value))}</p></div>
-          <div><p class="label">Value retained</p><p class="figure">${retention}%</p></div>
+          <div><p class="label">Est. market value</p><p class="figure">${hasPrice ? esc(formatEuro(value)) : 'Not provided'}</p></div>
+          <div><p class="label">Value retained</p><p class="figure">${hasPrice ? `${retention}%` : 'Not provided'}</p></div>
           <div><p class="label">Last service</p><p class="figure">${lastService ? esc(formatDate(lastService.date)) : 'N/A'}</p></div>
         </div>
       </div>
@@ -143,7 +144,7 @@ export function buildResalePassportHtml({
     <section class="section">
       <div class="section-title"><h2>Mileage timeline</h2><span>${esc(formatKm(vehicle.purchase_mileage))} → ${esc(formatKm(vehicle.current_mileage))}</span></div>
       <ul class="timeline">
-        <li><span class="date">${esc(formatDate(vehicle.created_at))}</span><span>Acquired${privacy ? '' : ` · ${esc(formatEuro(vehicle.purchase_price))}`}</span><span class="km">${esc(formatKm(vehicle.purchase_mileage))}</span></li>
+        <li><span class="date">${esc(formatDate(vehicle.created_at))}</span><span>Acquired${privacy || !hasPrice ? '' : ` · ${esc(formatEuro(vehicle.purchase_price))}`}</span><span class="km">${esc(formatKm(vehicle.purchase_mileage))}</span></li>
         ${services
           .map(
             (log) => `<li><span class="date">${esc(formatDate(log.date))}</span><span>${esc(log.service_type)}</span><span class="km">${esc(formatKm(log.mileage_at_service))}</span></li>`,

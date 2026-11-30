@@ -84,9 +84,10 @@ export function latestLogFor(
 export function serviceStatuses(vehicle: Vehicle, logs: MaintenanceLog[]): ServiceStatus[] {
   return SERVICE_INTERVALS.map((rule) => {
     const lastLog = latestLogFor(logs, vehicle.id, rule.type);
-    const baselineMileage =
-      lastLog?.mileage_at_service ??
-      Math.max(0, Math.floor(vehicle.current_mileage / rule.intervalKm) * rule.intervalKm);
+    // With no history we cannot know when the car was last serviced, so the
+    // schedule starts from today's odometer instead of assuming a service fell
+    // exactly on an interval boundary (which made fresh cars look near-due).
+    const baselineMileage = lastLog?.mileage_at_service ?? vehicle.current_mileage;
 
     const dueMileage =
       lastLog?.next_due_mileage && lastLog.next_due_mileage > 0
@@ -105,6 +106,13 @@ export function serviceStatuses(vehicle: Vehicle, logs: MaintenanceLog[]): Servi
     const dayHealth = clamp((remainingDays / (rule.intervalMonths * 30)) * 100, 0, 100);
     const health = Math.round(Math.min(kmHealth, dayHealth));
 
+    // A car with no logged history only loses health once an interval is
+    // actually close (within 15% of its mileage or time window) or overdue.
+    const farFromDue =
+      !lastLog &&
+      remainingKm > Math.round(rule.intervalKm * 0.15) &&
+      remainingDays > Math.round(rule.intervalMonths * 30 * 0.15);
+
     let state: ServiceState = 'healthy';
     if (!lastLog) state = 'baseline';
     if (remainingKm <= 0 || remainingDays < 0) state = 'overdue';
@@ -117,7 +125,7 @@ export function serviceStatuses(vehicle: Vehicle, logs: MaintenanceLog[]): Servi
       dueDate,
       remainingKm,
       remainingDays,
-      health: state === 'overdue' ? 0 : health,
+      health: state === 'overdue' ? 0 : farFromDue ? 100 : health,
       state,
     };
   });
@@ -129,7 +137,7 @@ export function vehicleHealthScore(vehicle: Vehicle, logs: MaintenanceLog[]) {
   const score =
     statuses.reduce((total, status) => {
       if (status.state === 'overdue') return total + 0;
-      if (status.state === 'baseline') return total + 72;
+      if (status.state === 'baseline') return total + status.health;
       if (status.state === 'due-soon') return total + Math.min(78, Math.max(55, status.health));
       return total + Math.max(85, status.health);
     }, 0) / statuses.length;

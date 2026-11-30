@@ -34,7 +34,7 @@ export function AreaChart({
   const chartRef = useRef<HTMLDivElement>(null);
   const inView = useInView(chartRef, { once: true, margin: '-40px' });
 
-  const { linePath, areaPath, projectionPath, points, min, max, splitIndex } = useMemo(() => {
+  const { linePath, areaPath, projectionPath, points, rawMin, rawMax, splitIndex } = useMemo(() => {
     const values = data.map((point) => point.value);
     if (!values.length) {
       return {
@@ -42,8 +42,8 @@ export function AreaChart({
         areaPath: '',
         projectionPath: '',
         points: [] as { x: number; y: number }[],
-        min: 0,
-        max: 0,
+        rawMin: 0,
+        rawMax: 0,
         splitIndex: -1,
       };
     }
@@ -80,8 +80,8 @@ export function AreaChart({
       areaPath: `${toPath(solid)} L 100 ${height - PAD_BOTTOM} L 0 ${height - PAD_BOTTOM} Z`,
       projectionPath: projection.length > 1 ? toPath(projection) : '',
       points: coords,
-      min: minValue,
-      max: maxValue,
+      rawMin,
+      rawMax,
       splitIndex: firstProjected,
     };
   }, [data, height]);
@@ -181,13 +181,16 @@ export function AreaChart({
       {showAxis ? (
         <>
           <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-between font-num text-[11.5px] text-slate-500">
-            <span>{formatValue ? formatValue(max) : Math.round(max)}</span>
+            {/* The axis top is the real data maximum, never a padded guess. */}
+            <span>{formatValue ? formatValue(rawMax) : Math.round(rawMax)}</span>
             <span>{last.projected ? 'Projected' : 'Recorded'}</span>
           </div>
-          <div className="mt-1 flex justify-between font-num text-[11.5px] text-slate-500">
+          <div className="mt-1 flex justify-between gap-2 font-num text-[11.5px] text-slate-500">
             <span>{data[0].label}</span>
-            <span className="text-slate-400">{lastLabel}</span>
-            <span>{last.label}</span>
+            {lastLabel !== data[0].label && lastLabel !== last.label ? (
+              <span className="text-slate-400">{lastLabel}</span>
+            ) : null}
+            <span>{last.label !== data[0].label ? last.label : 'Now'}</span>
           </div>
         </>
       ) : null}

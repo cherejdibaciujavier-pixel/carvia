@@ -33,8 +33,11 @@ import {
   dueLabel,
 } from '@/lib/maintenance';
 import {
+  depreciatedAmount,
   depreciationSeries,
+  drivenKm,
   estimateValue,
+  hasPurchasePrice,
   monthlyCostOfOwnership,
   projectedValueIn12Months,
   valueRetention,
@@ -55,6 +58,7 @@ interface OverviewTabProps {
   onUpdateMileage: () => void;
   onOpenStudio: () => void;
   onOpenMaintenance: () => void;
+  onSetPurchasePrice: () => void;
 }
 
 const stateTone: Record<ServiceState, 'emerald' | 'amber' | 'crimson' | 'default'> = {
@@ -104,6 +108,7 @@ export function OverviewTab({
   onUpdateMileage,
   onOpenStudio,
   onOpenMaintenance,
+  onSetPurchasePrice,
 }: OverviewTabProps) {
   const { activeVehicle, maintenanceFor, fuelFor, tripsFor, entitlements } = useGarage();
   const { openUpgrade } = useUpgrade();
@@ -153,6 +158,8 @@ export function OverviewTab({
   const projected = projectedValueIn12Months(vehicle);
   const retention = valueRetention(vehicle);
   const monthlyCost = monthlyCostOfOwnership(vehicle);
+  const hasPrice = hasPurchasePrice(vehicle);
+  const distanceSincePurchase = drivenKm(vehicle);
   const spend = monthlyDirectSpend(fuelLogs, logs);
   const trueCost = spend.total + monthlyCost;
   const next = nextServiceForecast(vehicle, logs);
@@ -293,8 +300,14 @@ export function OverviewTab({
               <div>
                 <p className="text-[11px] text-[#68707E]">Monthly cost</p>
                 <p className="mt-1.5 font-num text-[12.5px] text-porcelain">
-                  {formatEuro(monthlyCost)}
-                  <span className="ml-1 font-sans font-normal text-[#7C8494]"> depreciation</span>
+                  {hasPrice ? (
+                    <>
+                      {formatEuro(monthlyCost)}
+                      <span className="ml-1 font-sans font-normal text-[#7C8494]"> depreciation</span>
+                    </>
+                  ) : (
+                    <span className="text-[#4B5361]">—</span>
+                  )}
                 </p>
               </div>
             </div>
@@ -329,14 +342,16 @@ export function OverviewTab({
               label: 'Odometer',
               value: vehicle.current_mileage,
               suffix: 'km',
-              note: `${formatKm(vehicle.current_mileage - (vehicle.purchase_mileage ?? 0))} since purchase`,
+              note: `${formatKm(distanceSincePurchase)} since purchase`,
               format: (n: number) => Math.round(n).toLocaleString('en-GB'),
             },
             {
               label: 'Estimated value',
-              value,
+              value: hasPrice ? value : null,
               suffix: null,
-              note: `${formatEuro(vehicle.purchase_price - value)} depreciation`,
+              note: hasPrice
+                ? `${formatEuro(depreciatedAmount(vehicle))} depreciation`
+                : 'Set your purchase price',
               format: (n: number) => formatEuro(n),
             },
             {
@@ -357,8 +372,14 @@ export function OverviewTab({
             <div key={stat.label} className="px-6 py-6">
               <p className="text-[11.5px] text-[#949BA8]">{stat.label}</p>
               <p className="font-num font-num-lg mt-4 text-[27px] text-porcelain sm:text-[32px]">
-                <AnimatedNumber value={stat.value} format={stat.format} />
-                {stat.suffix ? <span className="num-unit ml-1.5">{stat.suffix}</span> : null}
+                {stat.value === null ? (
+                  <span className="text-[#4B5361]">—</span>
+                ) : (
+                  <>
+                    <AnimatedNumber value={stat.value} format={stat.format} />
+                    {stat.suffix ? <span className="num-unit ml-1.5">{stat.suffix}</span> : null}
+                  </>
+                )}
               </p>
               <p className="mt-3 text-[11.5px] leading-[1.5] text-[#68707E]">{stat.note}</p>
             </div>
@@ -400,7 +421,9 @@ export function OverviewTab({
                 </div>
                 <div>
                   <p className="text-[11px] text-[#68707E]">Live value</p>
-                  <p className="font-num mt-1.5 text-[17px] text-porcelain">{formatEuro(value)}</p>
+                  <p className="font-num mt-1.5 text-[17px] text-porcelain">
+                    {hasPrice ? formatEuro(value) : '—'}
+                  </p>
                 </div>
               </div>
             ) : (
@@ -454,7 +477,9 @@ export function OverviewTab({
               </span>
               <span className="text-white/20">·</span>
               <span>
-                <span className="font-num text-porcelain">{formatEuro(value)}</span>{' '}
+                <span className="font-num text-porcelain">
+                  {hasPrice ? formatEuro(value) : '—'}
+                </span>{' '}
                 <span className="text-[#7C8494]">value</span>
               </span>
             </div>
@@ -483,22 +508,47 @@ export function OverviewTab({
           transition={{ duration: 0.55 }}
         >
           <p className="text-[12px] text-[#949BA8]">Real-time depreciation</p>
-          <p className="font-num font-num-lg mt-4 text-[30px] text-porcelain">{formatEuro(value)}</p>
+          <p className="font-num font-num-lg mt-4 text-[30px] text-porcelain">
+            {hasPrice ? formatEuro(value) : '—'}
+          </p>
           <p className="mt-3 text-[13px] leading-[1.65] text-[#949BA8]">
-            {canViewAnalytics
-              ? `Projected ${formatEuro(projected)} in 12 months`
-              : '12-month forecast · Pro'}{' '}
-            · {retention}% of purchase price retained · {formatEuro(vehicle.purchase_price - value)}{' '}
-            since purchase
+            {!hasPrice
+              ? 'Add the price you paid to model value, depreciation and monthly cost.'
+              : distanceSincePurchase === 0
+                ? `Baseline · 0 km since purchase · value held at ${formatEuro(vehicle.purchase_price)}`
+                : `${canViewAnalytics ? `Projected ${formatEuro(projected)} in 12 months` : '12-month forecast · Pro'}{' '}
+                  · {retention}% of purchase price retained · {formatEuro(depreciatedAmount(vehicle))}{' '}
+                  since purchase`}
           </p>
           <div className="mt-5">
-            <AreaChart data={visibleSeries} height={168} formatValue={formatEuro} />
+            {hasPrice ? (
+              <AreaChart data={visibleSeries} height={168} formatValue={formatEuro} />
+            ) : (
+              <div className="rounded-2xl border border-dashed border-white/12 bg-black/20 px-5 py-6">
+                <p className="text-[12.5px] font-medium text-porcelain">No purchase price set</p>
+                <p className="mt-1.5 text-[12px] leading-[1.6] text-[#68707E]">
+                  Value, depreciation and monthly cost stay blank until you tell CarVia what you
+                  paid for this car.
+                </p>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  className="mt-4"
+                  onClick={onSetPurchasePrice}
+                >
+                  Set purchase price
+                </Button>
+              </div>
+            )}
           </div>
           <div className="mt-5 grid grid-cols-3 gap-4 border-t border-white/[0.06] pt-4">
             {[
-              { label: 'Purchase', value: formatEuro(vehicle.purchase_price) },
-              { label: 'Now', value: formatEuro(value) },
-              { label: '12 mo', value: canViewAnalytics ? formatEuro(projected) : 'Pro' },
+              { label: 'Purchase', value: hasPrice ? formatEuro(vehicle.purchase_price) : '—' },
+              { label: 'Now', value: hasPrice ? formatEuro(value) : '—' },
+              {
+                label: '12 mo',
+                value: hasPrice ? (canViewAnalytics ? formatEuro(projected) : 'Pro') : '—',
+              },
             ].map((cell) => (
               <div key={cell.label}>
                 <p className="text-[11px] text-[#68707E]">{cell.label}</p>

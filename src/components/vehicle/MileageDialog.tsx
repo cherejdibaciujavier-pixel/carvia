@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input, Label } from '@/components/ui/input';
 import { useToast } from '@/components/ui/toast';
-import { estimateValue } from '@/lib/depreciation';
+import { estimateValue, hasPurchasePrice } from '@/lib/depreciation';
 import { useGarage } from '@/lib/store';
 import { formatEuro, formatKm } from '@/lib/utils';
 
@@ -26,8 +26,13 @@ export function MileageDialog({
   }, [activeVehicle?.current_mileage, open]);
 
   const numeric = Number(mileage);
+  const hasPrice = activeVehicle ? hasPurchasePrice(activeVehicle) : false;
   const preview =
-    activeVehicle && Number.isFinite(numeric) && numeric >= 0 && numeric <= 2_000_000
+    activeVehicle &&
+    hasPrice &&
+    Number.isFinite(numeric) &&
+    numeric >= 0 &&
+    numeric <= 2_000_000
       ? estimateValue({ ...activeVehicle, current_mileage: numeric })
       : null;
 
@@ -44,7 +49,7 @@ export function MileageDialog({
     updateVehicleMileage(activeVehicle.id, numeric);
     toast({
       title: 'Odometer updated',
-      description: `${formatKm(numeric)} · estimated value ${preview ? formatEuro(preview) : 'recalculated'}`,
+      description: `${formatKm(numeric)} · ${preview ? `estimated value ${formatEuro(preview)}` : 'add a purchase price to model value'}`,
       tone: 'success',
     });
     onOpenChange(false);
@@ -68,7 +73,7 @@ export function MileageDialog({
           <div className="text-right">
             <p className="text-[11.5px] uppercase tracking-[0.10em] text-slate-500">Estimated value</p>
             <p className="font-num mt-1 text-sm text-telemetry-cyan">
-              {formatEuro(preview ?? activeVehicle?.current_estimated_value ?? 0)}
+              {hasPrice ? formatEuro(preview ?? activeVehicle?.current_estimated_value ?? 0) : '—'}
             </p>
           </div>
         </div>

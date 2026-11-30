@@ -520,6 +520,7 @@ interface GarageContextValue {
   setActiveVehicle: (id: string) => void;
   addVehicle: (input: NewVehicleInput) => ActionResult & { vehicle?: Vehicle };
   updateVehicleMileage: (vehicleId: string, mileage: number) => void;
+  updateVehicleDetails: (vehicleId: string, details: VehicleDetailsInput) => ActionResult;
   setVehiclePhoto: (vehicleId: string, url: string, path?: string | null) => void;
   /** Demo: back to the seeded studio photo. Live: clears the owner photo. */
   resetVehiclePhoto: (vehicleId: string) => void;
@@ -553,6 +554,13 @@ function readDemoTier(): SubscriptionTier {
 function readCachedGarage(userId: string): GarageState {
   if (typeof window === 'undefined') return emptyGarage();
   return safeParseJson<GarageState>(window.localStorage.getItem(cacheKey(userId)), emptyGarage());
+}
+
+export interface VehicleDetailsInput {
+  engine: string;
+  current_mileage: number;
+  purchase_mileage: number;
+  purchase_price: number;
 }
 
 function withValue(vehicle: Vehicle, mileage = vehicle.current_mileage): Vehicle {
@@ -668,7 +676,9 @@ export function GarageProvider({
 
         const vehicles = remoteVehicles.map((vehicle) => {
           const path = vehicle.photo_path || storagePathFromUrl(vehicle.photo_url);
-          const purchaseMileage = Number(vehicle.purchase_mileage ?? 0);
+          // Rows saved before the purchase baseline existed start at the
+          // current odometer rather than 0, so they do not look over-driven.
+          const purchaseMileage = Number(vehicle.purchase_mileage ?? vehicle.current_mileage);
           return {
             ...vehicle,
             photo_framing: pendingFramingRef.current.has(vehicle.id)
@@ -916,6 +926,10 @@ export function GarageProvider({
         catalog_id: mode === 'live' ? null : input.catalog_id,
         id,
         user_id: user?.id ?? 'demo-user',
+        // No invented defaults: an unset purchase mileage starts at today's
+        // odometer, and an unset price stays unset (0) for the UI to prompt.
+        purchase_mileage: input.purchase_mileage ?? input.current_mileage,
+        purchase_price: Number.isFinite(input.purchase_price) ? input.purchase_price : 0,
         current_estimated_value: 0,
         applied_parts: [],
         photo_path: null,
@@ -947,7 +961,10 @@ export function GarageProvider({
         supabase
           .from('vehicles')
           .update({
+            engine: vehicle.engine,
             current_mileage: vehicle.current_mileage,
+            purchase_mileage: vehicle.purchase_mileage,
+            purchase_price: vehicle.purchase_price,
             current_estimated_value: vehicle.current_estimated_value,
             generation: vehicle.generation ?? null,
             paint_color: vehicle.paint_color,
@@ -984,6 +1001,45 @@ export function GarageProvider({
         });
         return { ...current, vehicles };
       });
+    },
+    [persistVehicle, updateGarage],
+  );
+
+  const updateVehicleDetails = useCallback(
+    (vehicleId: string, details: VehicleDetailsInput): ActionResult => {
+      const engine = details.engine.trim();
+      if (!engine) return { ok: false, error: 'Enter the engine for this car.' };
+      if (!Number.isFinite(details.current_mileage) || details.current_mileage < 0) {
+        return { ok: false, error: 'Enter a valid odometer reading.' };
+      }
+      if (
+        !Number.isFinite(details.purchase_mileage) ||
+        details.purchase_mileage < 0 ||
+        details.purchase_mileage > details.current_mileage
+      ) {
+        return { ok: false, error: 'Mileage at purchase cannot exceed the current odometer.' };
+      }
+      if (!Number.isFinite(details.purchase_price) || details.purchase_price < 0) {
+        return { ok: false, error: 'Enter a purchase price, or leave it empty.' };
+      }
+
+      updateGarage((current) => ({
+        ...current,
+        vehicles: current.vehicles.map((vehicle) => {
+          if (vehicle.id !== vehicleId) return vehicle;
+          const next: Vehicle = {
+            ...vehicle,
+            engine,
+            current_mileage: Math.round(details.current_mileage),
+            purchase_mileage: Math.round(details.purchase_mileage),
+            purchase_price: Math.round(details.purchase_price),
+          };
+          const priced = { ...next, current_estimated_value: estimateValue(next) };
+          persistVehicle(priced);
+          return priced;
+        }),
+      }));
+      return { ok: true };
     },
     [persistVehicle, updateGarage],
   );
@@ -1279,6 +1335,7 @@ export function GarageProvider({
       setActiveVehicle,
       addVehicle,
       updateVehicleMileage,
+      updateVehicleDetails,
       setVehiclePhoto,
       resetVehiclePhoto,
       deleteVehicle,
@@ -1309,6 +1366,7 @@ export function GarageProvider({
       setActiveVehicle,
       addVehicle,
       updateVehicleMileage,
+      updateVehicleDetails,
       setVehiclePhoto,
       resetVehiclePhoto,
       deleteVehicle,

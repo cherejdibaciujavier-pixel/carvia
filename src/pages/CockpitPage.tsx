@@ -12,6 +12,7 @@ import { MaintenanceDialog } from '@/components/maintenance/MaintenanceDialog';
 import { FuelDialog } from '@/components/fuel/FuelDialog';
 import { StationPrompt } from '@/components/fuel/StationPrompt';
 import { MileageDialog } from '@/components/vehicle/MileageDialog';
+import { VehicleDetailsDialog } from '@/components/vehicle/VehicleDetailsDialog';
 import { useUpgrade } from '@/components/billing/UpgradeModal';
 import { useToast } from '@/components/ui/toast';
 import { CockpitSkeleton } from '@/components/system/CockpitSkeleton';
@@ -52,6 +53,7 @@ export function CockpitPage() {
   const [fuelStation, setFuelStation] = useState<string | undefined>(undefined);
   const [fuelCoords, setFuelCoords] = useState<Coords | null>(null);
   const [mileageOpen, setMileageOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
 
   const [gpsEnabled, setGpsEnabled] = useState(
@@ -197,6 +199,7 @@ export function CockpitPage() {
                 onUpdateMileage={() => setMileageOpen(true)}
                 onOpenStudio={() => changeTab('garage')}
                 onOpenMaintenance={() => changeTab('maintenance')}
+                onSetPurchasePrice={() => setDetailsOpen(true)}
               />
             ) : null}
             {tab === 'maintenance' ? <MaintenanceTab onLogService={openService} /> : null}
@@ -236,6 +239,13 @@ export function CockpitPage() {
         coords={fuelCoords}
       />
       <MileageDialog open={mileageOpen} onOpenChange={setMileageOpen} />
+      {activeVehicle ? (
+        <VehicleDetailsDialog
+          open={detailsOpen}
+          onOpenChange={setDetailsOpen}
+          vehicle={activeVehicle}
+        />
+      ) : null}
       <FirstVehicleOnboarding open={onboardingOpen} onOpenChange={handleOnboardingOpenChange} />
     </>
   );
