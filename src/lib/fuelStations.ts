@@ -58,7 +58,12 @@ const MINISTRY_PRICE_FIELD: Record<FuelType, string[]> = {
   diesel: ['Precio Gasoleo A', 'Precio Gasóleo A'],
   petrol95: ['Precio Gasolina 95 E5'],
   petrol98: ['Precio Gasolina 98 E5'],
-  lpg: ['Precio Gas Licuado del Petróleo (GLP)', 'Precio Gas Licuado del Petroleo (GLP)'],
+  lpg: [
+    // The feed renamed this field; keep the older labels as fallbacks.
+    'Precio Gases licuados del petróleo',
+    'Precio Gas Licuado del Petróleo (GLP)',
+    'Precio Gas Licuado del Petroleo (GLP)',
+  ],
 };
 
 const round3 = (value: number) => Math.round(value * 1000) / 1000;
